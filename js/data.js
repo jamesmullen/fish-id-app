@@ -154,7 +154,7 @@ window.MOUTHS = {
   "greenland-shark": [16.0, 60.0],  /* tuned */
   "nurse-shark": [10.5, 68.0],  /* tuned */
   "manta-ray": [18.5, 52.0],  /* tuned */
-  "spotted-eagle-ray": [12.0, 47.5],  /* tuned */
+  "spotted-eagle-ray": [12.0, 63.0],  /* tuned: new 3/4 painting, snout/mouth */
   "southern-stingray": [14.0, 50.0],  /* tuned */
   "thornback-skate": [14.0, 50.5],  /* tuned */
   "sawfish": [38.0, 60.0],  /* tuned */
