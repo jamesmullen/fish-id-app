@@ -2,8 +2,12 @@
   const $ = (id) => document.getElementById(id);
   const ALL = [];
   COLLECTIONS.forEach((c) => c.fish.forEach(([slug, name, fact]) => ALL.push({ slug, name, fact, bg: c.bg })));
-  const RANDOM = { id: "random", title: "Random", emoji: "🎲", bg: "ocean", random: true };
-  const LIST = COLLECTIONS.concat([RANDOM]);
+  const SESSION = 10;
+  const RANDOM = [
+    { id: "random-5", title: "Random 5", emoji: "🎲", bg: "ocean", random: 5 },
+    { id: "random-10", title: "Random 10", emoji: "🎲", bg: "tropical", random: 10 },
+  ];
+  const LIST = COLLECTIONS.concat(RANDOM);
 
   let deck = [], idx = 0, right = 0, current = null, flipped = false, busy = false;
 
@@ -23,21 +27,29 @@
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.className = "coll"; b.dataset.id = c.id;
-    const count = c.random ? 20 : c.fish.length;
     const sample = c.random ? "clownfish" : c.fish[0][0];
+    const label = c.random
+      ? `${c.random} random cards from all 85 fish`
+      : `${Math.min(SESSION, c.fish.length)} of ${c.fish.length} fish`;
     b.innerHTML =
       `<span class="coll-art" style="background-image:url(img/bg/${c.bg}.webp)">` +
-      (c.random ? `<span class="dice">?</span>` : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`) +
+      (c.random ? `<span class="dice">${c.random}</span>` : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`) +
       `</span><span class="coll-text"><span class="coll-title">${c.title}</span>` +
-      `<span class="coll-count">${c.random ? "20 random cards from every fish" : count + " cards"}</span></span>` +
+      `<span class="coll-count">${label}</span></span>` +
       `<span class="chev" aria-hidden="true">›</span>`;
     b.addEventListener("click", () => { Sound.unlock(); start(c); });
     li.appendChild(b); ul.appendChild(li);
   });
 
+  function deal(c) {
+    if (c.random) return shuffle(ALL).slice(0, c.random);
+    const pool = c.fish.map(([slug, name, fact]) => ({ slug, name, fact, bg: c.bg }));
+    return shuffle(pool).slice(0, Math.min(SESSION, pool.length));
+  }
+
   function start(c) {
     current = c;
-    deck = c.random ? shuffle(ALL).slice(0, 20) : shuffle(c.fish.map(([slug, name, fact]) => ({ slug, name, fact, bg: c.bg })));
+    deck = deal(c);
     idx = 0; right = 0;
     $("quiz-name").textContent = c.title;
     show("quiz");
