@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Fish ID</title>
+<meta name="description" content="Painted fish flash cards: learn to identify fish from Nova Scotia and around the world.">
+<meta name="theme-color" content="#2f5d50">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fish ID">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="home" class="screen active" aria-label="Collections">
+    <header class="home-head">
+      <div class="logo" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div>
+      <h1>Fish ID</h1>
+      <p class="tag">Painted flash cards. Tap a collection to start.</p>
+    </header>
+    <ul id="collections" class="collections"></ul>
+    <footer class="foot">Tap the card to flip it, then mark yourself honestly ✓ or ✗</footer>
+  </section>
+
+  <section id="quiz" class="screen" aria-label="Quiz">
+    <header class="quiz-head">
+      <button id="btn-back" class="icon-btn" aria-label="Back to home">‹</button>
+      <div class="quiz-title"><span id="quiz-name"></span></div>
+      <div id="progress" class="progress" aria-live="polite">1 / 15</div>
+    </header>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <div class="card-wrap">
+      <div id="card" class="card" role="button" tabindex="0" aria-label="Flip card">
+        <div class="face front">
+          <div class="scene" id="scene">
+            <img id="fish-img" class="fish" alt="Mystery fish">
+          </div>
+          <div class="hint">Tap to flip</div>
+        </div>
+        <div class="face back">
+          <div class="back-inner">
+            <img id="fish-thumb" class="thumb" alt="">
+            <h2 id="fish-name"></h2>
+            <p id="fish-fact"></p>
+            <p class="ask">Did you get it?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="answer" class="answer" aria-hidden="true">
+      <button id="btn-wrong" class="ans wrong" aria-label="I got it wrong">✗</button>
+      <button id="btn-right" class="ans right" aria-label="I got it right">✓</button>
+    </div>
+  </section>
+
+  <section id="results" class="screen" aria-label="Results">
+    <div class="results-card">
+      <p class="res-label">You scored</p>
+      <div id="score-pct" class="pct">0%</div>
+      <p id="score-detail" class="res-detail"></p>
+      <p id="score-msg" class="res-msg"></p>
+      <div class="res-btns">
+        <button id="btn-retry" class="btn primary">Retry</button>
+        <button id="btn-home" class="btn">Home</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
