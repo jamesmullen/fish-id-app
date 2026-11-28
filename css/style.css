@@ -33,9 +33,8 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
   width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:10px 12px 10px 10px;
   background:rgba(255,252,244,.82);border-radius:var(--radius);
   box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 14px rgba(40,50,30,.12);
-  border:1px solid rgba(120,100,60,.15);transition:transform .15s ease, box-shadow .15s ease;
+  border:1px solid rgba(120,100,60,.15);
 }
-.coll:active{transform:scale(.975);box-shadow:0 2px 8px rgba(40,50,30,.12)}
 .coll-art{flex:0 0 96px;height:72px;border-radius:16px;background-size:cover;background-position:center;
   display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
@@ -44,7 +43,13 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
 .coll-text{flex:1;display:flex;flex-direction:column;min-width:0}
 .coll-title{font-size:1.12rem;font-weight:700;color:var(--ink)}
 .coll-count{font-size:.88rem;color:var(--ink-soft);margin-top:2px}
-.chev{font-size:1.8rem;color:var(--moss2);padding-right:4px}
+.coll-lens{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.len-btn{
+  flex:0 0 auto;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;
+  font-size:.92rem;font-weight:700;color:var(--moss);letter-spacing:.01em;
+  background:rgba(255,252,244,.95);box-shadow:inset 0 0 0 2px rgba(47,93,80,.45),0 1px 4px rgba(40,50,30,.08);
+}
+.len-btn:active{transform:scale(.96);background:var(--moss);color:#fff;box-shadow:none}
 .foot{margin-top:auto;padding-top:18px;text-align:center;font-size:.85rem;color:var(--ink-soft);font-style:italic}
 
 /* Quiz */
@@ -54,6 +59,18 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
 .quiz-title{flex:1;text-align:center;font-weight:700;font-size:1.05rem;color:var(--moss);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .progress{min-width:64px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;
   padding:8px 10px;border-radius:14px;background:var(--moss);color:#fff;font-size:.95rem}
+.quiz-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:4px}
+.finish-btn{
+  flex:0 0 auto;min-width:44px;min-height:44px;padding:0 12px;border-radius:14px;
+  font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--moss);
+  background:rgba(255,252,244,.8);box-shadow:inset 0 0 0 2px rgba(47,93,80,.45),0 2px 8px rgba(40,50,30,.08);
+}
+.finish-btn:active{transform:scale(.96)}
+@media (max-width:359px){
+  .finish-btn{padding:0 9px;font-size:.78rem}
+  .quiz-head{gap:6px}
+  .progress{min-width:56px;padding:8px 8px;font-size:.88rem}
+}
 .bar{height:6px;border-radius:6px;background:rgba(47,93,80,.15);margin:12px 2px 0;overflow:hidden}
 #bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--moss2),var(--sea));border-radius:6px;transition:width .4s ease}
 .card-wrap{flex:1;display:flex;align-items:center;justify-content:center;perspective:1400px;padding:16px 0 8px}
@@ -83,10 +100,38 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 0 40px rgba(0,0,0,.18)}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(130% 90% at 50% 45%, transparent 55%, rgba(30,30,20,.28))}
-.fish{position:relative;z-index:1;width:92%;max-height:80%;object-fit:contain;
-  filter:drop-shadow(0 10px 10px rgba(0,0,0,.28)) saturate(1.02);animation:bob 4.5s ease-in-out infinite;
+.swimmer{position:relative;z-index:1;width:92%;max-height:80%;display:flex;align-items:center;justify-content:center;
+  animation:bob 4.5s ease-in-out infinite;pointer-events:none;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fish{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 10px 10px rgba(0,0,0,.28)) saturate(1.02);
   -webkit-backface-visibility:hidden;backface-visibility:hidden}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
+.mouth{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bubble{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;
+  width:var(--size,7px);height:var(--size,7px);
+  margin:calc(var(--size,7px) / -2) 0 0 calc(var(--size,7px) / -2);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7),rgba(255,255,255,.18) 42%,rgba(255,255,255,.06) 68%,transparent 72%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.38);
+  opacity:0;
+  animation:bubble-rise 7.5s var(--delay,0s) ease-out infinite;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden}
+.b1{--size:9px;--delay:0s;   --dx:-18px;--dy:-74px;--wob:5px}
+.b2{--size:6px;--delay:.22s; --dx:-30px;--dy:-96px;--wob:8px}
+.b3{--size:12px;--delay:.42s; --dx:-12px;--dy:-64px;--wob:4px}
+.b4{--size:8px;--delay:.62s; --dx:-36px;--dy:-88px;--wob:7px}
+.b5{--size:5px;--delay:.82s; --dx:-24px;--dy:-80px;--wob:9px}
+@keyframes bubble-rise{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.35)}
+  5%{opacity:.72;transform:translate3d(calc(var(--dx)*.12),calc(var(--dy)*.1),0) scale(.55)}
+  16%{opacity:.55;transform:translate3d(calc(var(--dx)*.5 + var(--wob)),calc(var(--dy)*.5),0) scale(.95)}
+  28%{opacity:.28;transform:translate3d(calc(var(--dx)*.85 - var(--wob)*.6),calc(var(--dy)*.85),0) scale(1.15)}
+  36%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(1.28)}
+  36.01%,100%{opacity:0;transform:translate3d(0,0,0) scale(.35)}
+}
+.card.flipped .mouth{visibility:hidden}
+.card.flipped .bubble{animation-play-state:paused}
 .hint{height:34px;display:flex;align-items:center;justify-content:center;font-style:italic;color:var(--ink-soft);font-size:.95rem}
 .back{-webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px);background:
   radial-gradient(100% 70% at 50% 0%, rgba(63,122,104,.18), transparent 70%),
@@ -122,4 +167,4 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
   box-shadow:0 3px 10px rgba(40,50,30,.15), inset 0 0 0 2px var(--moss)}
 .btn.primary{background:var(--moss);color:#fff;box-shadow:0 4px 12px rgba(47,93,80,.35)}
 .btn:active{transform:scale(.97)}
-@media (prefers-reduced-motion: reduce){.card{transition-duration:.01s}.fish{animation:none}}
+@media (prefers-reduced-motion: reduce){.card{transition-duration:.01s}.fish,.swimmer{animation:none}.mouth{display:none}}

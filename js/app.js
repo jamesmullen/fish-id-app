@@ -1,15 +1,11 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const ALL = [];
-  COLLECTIONS.forEach((c) => c.fish.forEach(([slug, name, fact]) => ALL.push({ slug, name, fact, bg: c.bg })));
-  const SESSION = 10;
-  const RANDOM = [
-    { id: "random-5", title: "Random 5", emoji: "🎲", bg: "ocean", random: 5 },
-    { id: "random-10", title: "Random 10", emoji: "🎲", bg: "tropical", random: 10 },
-  ];
-  const LIST = COLLECTIONS.concat(RANDOM);
+  COLLECTIONS.forEach((c) => c.fish.forEach(([slug, name, fact]) => ALL.push({ slug, name, fact, bg: c.bg, mouth: (window.MOUTHS && MOUTHS[slug]) || [16, 50] })));
+  const RANDOM = { id: "random", title: "Random", emoji: "🎲", bg: "ocean", pool: "all" };
+  const LIST = COLLECTIONS.concat([RANDOM]);
 
-  let deck = [], idx = 0, right = 0, current = null, flipped = false, busy = false;
+  let deck = [], idx = 0, right = 0, current = null, flipped = false, busy = false, advanceTimer = null;
 
   function shuffle(a) {
     a = a.slice();
@@ -25,35 +21,71 @@
   const ul = $("collections");
   LIST.forEach((c) => {
     const li = document.createElement("li");
-    const b = document.createElement("button");
-    b.className = "coll"; b.dataset.id = c.id;
-    const sample = c.random ? "clownfish" : c.fish[0][0];
-    const label = c.random
-      ? `${c.random} random cards from all 85 fish`
-      : `${Math.min(SESSION, c.fish.length)} of ${c.fish.length} fish`;
-    b.innerHTML =
-      `<span class="coll-art" style="background-image:url(img/bg/${c.bg}.webp)">` +
-      (c.random ? `<span class="dice">${c.random}</span>` : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`) +
-      `</span><span class="coll-text"><span class="coll-title">${c.title}</span>` +
-      `<span class="coll-count">${label}</span></span>` +
-      `<span class="chev" aria-hidden="true">›</span>`;
-    b.addEventListener("click", () => { Sound.unlock(); start(c); });
-    li.appendChild(b); ul.appendChild(li);
+    const row = document.createElement("div");
+    row.className = "coll";
+    row.dataset.id = c.id;
+    const isRandom = c.pool === "all";
+    const total = isRandom ? ALL.length : c.fish.length;
+    const sample = isRandom ? "clownfish" : c.fish[0][0];
+    const art = isRandom
+      ? `<span class="dice" aria-hidden="true">🎲</span>`
+      : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`;
+    const sub = isRandom ? `<span class="coll-count">from all ${ALL.length} fish</span>` : "";
+    const thirdN = isRandom ? 20 : total;
+    const thirdLabel = isRandom ? "20" : `All (${total})`;
+    row.innerHTML =
+      `<span class="coll-art" style="background-image:url(img/bg/${c.bg}.webp)">${art}</span>` +
+      `<span class="coll-text"><span class="coll-title">${c.title}</span>${sub}` +
+      `<span class="coll-lens" role="group" aria-label="Choose how many ${c.title} cards">` +
+      `<button type="button" class="len-btn" data-n="5">5</button>` +
+      `<button type="button" class="len-btn" data-n="10">10</button>` +
+      `<button type="button" class="len-btn" data-n="${thirdN}">${thirdLabel}</button>` +
+      `</span></span>`;
+    row.querySelectorAll(".len-btn").forEach((btn) => {
+      btn.addEventListener("click", () => { Sound.unlock(); start(c, Number(btn.dataset.n)); });
+    });
+    li.appendChild(row); ul.appendChild(li);
   });
 
   function deal(c) {
-    if (c.random) return shuffle(ALL).slice(0, c.random);
-    const pool = c.fish.map(([slug, name, fact]) => ({ slug, name, fact, bg: c.bg }));
-    return shuffle(pool).slice(0, Math.min(SESSION, pool.length));
+    const n = Math.min(c.count, c.pool === "all" ? ALL.length : c.fish.length);
+    if (c.pool === "all") return shuffle(ALL).slice(0, n);
+    const pool = c.fish.map(([slug, name, fact]) => ({ slug, name, fact, bg: c.bg, mouth: (window.MOUTHS && MOUTHS[slug]) || [16, 50] }));
+    return shuffle(pool).slice(0, n);
   }
 
-  function start(c) {
-    current = c;
-    deck = deal(c);
-    idx = 0; right = 0;
-    $("quiz-name").textContent = c.title;
+  function start(c, n) {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    const count = n != null ? n : (c.count || 10);
+    current = Object.assign({}, c, { count });
+    deck = deal(current);
+    idx = 0; right = 0; flipped = false; busy = false;
+    $("quiz-name").textContent = current.title;
     show("quiz");
     render();
+  }
+
+  function placeMouth(mouth) {
+    const img = $("fish-img");
+    const el = $("mouth");
+    if (!img || !el) return;
+    const [mx, my] = mouth || [16, 50];
+    const apply = () => {
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!nw) return;
+      const cw = img.clientWidth, ch = img.clientHeight;
+      const scale = Math.min(cw / nw, ch / nh);
+      const rw = nw * scale, rh = nh * scale;
+      const ox = img.offsetLeft + (cw - rw) / 2;
+      const oy = img.offsetTop + (ch - rh) / 2;
+      el.style.left = ox + rw * mx / 100 + "px";
+      el.style.top = oy + rh * my / 100 + "px";
+      el.classList.remove("on");
+      void el.offsetWidth;
+      el.classList.add("on");
+    };
+    if (img.complete && img.naturalWidth) apply();
+    else img.addEventListener("load", apply, { once: true });
   }
 
   function preload(i) {
@@ -72,6 +104,7 @@
     $("scene").className = "scene bg-" + f.bg;
     $("fish-img").src = `img/fish/${f.slug}.webp`;
     $("fish-thumb").src = `img/fish/${f.slug}.webp`;
+    placeMouth(f.mouth);
     $("fish-name").textContent = f.name;
     $("fish-fact").textContent = f.fact;
     $("progress").textContent = `${idx + 1} / ${deck.length}`;
@@ -97,7 +130,8 @@
     const card = $("card");
     card.classList.add(ok ? "good" : "bad");
     $("answer").classList.remove("show");
-    setTimeout(() => {
+    advanceTimer = setTimeout(() => {
+      advanceTimer = null;
       card.classList.remove("good", "bad");
       idx++;
       if (idx >= deck.length) finish(); else render();
@@ -106,17 +140,46 @@
   $("btn-right").addEventListener("click", () => answer(true));
   $("btn-wrong").addEventListener("click", () => answer(false));
 
+  function scoreMsg(pct) {
+    return pct === 100 ? "Perfect! A true fish expert 🏆" :
+      pct >= 80 ? "Excellent spotting! 🎣" :
+      pct >= 50 ? "Nice work. Keep practising! 🐟" : "Every expert started somewhere. Try again! 🌊";
+  }
+
   function finish() {
     $("bar-fill").style.width = "100%";
     const pct = Math.round((right / deck.length) * 100);
+    document.querySelector(".res-label").textContent = "You scored";
     $("score-pct").textContent = pct + "%";
     $("score-detail").textContent = `${right} of ${deck.length} correct · ${current.title}`;
-    $("score-msg").textContent =
-      pct === 100 ? "Perfect! A true fish expert 🏆" :
-      pct >= 80 ? "Excellent spotting! 🎣" :
-      pct >= 50 ? "Nice work. Keep practising! 🐟" : "Every expert started somewhere. Try again! 🌊";
+    $("score-msg").textContent = scoreMsg(pct);
     show("results");
   }
+
+  function finishEarly() {
+    if (advanceTimer) {
+      clearTimeout(advanceTimer);
+      advanceTimer = null;
+      $("card").classList.remove("good", "bad");
+    }
+    const answered = busy ? idx + 1 : idx;
+    if (answered === 0) {
+      document.querySelector(".res-label").textContent = "Session ended";
+      $("score-pct").textContent = "—";
+      $("score-detail").textContent = "No cards answered yet";
+      $("score-msg").textContent = "Retry for a fresh deal, or head home when you're ready.";
+      show("results");
+      return;
+    }
+    if (answered >= deck.length) { finish(); return; }
+    const pct = Math.round((right / answered) * 100);
+    document.querySelector(".res-label").textContent = "You scored";
+    $("score-pct").textContent = pct + "%";
+    $("score-detail").textContent = `${right} of ${answered} correct, ${pct}%`;
+    $("score-msg").textContent = scoreMsg(pct);
+    show("results");
+  }
+  $("btn-finish").addEventListener("click", finishEarly);
   $("btn-retry").addEventListener("click", () => start(current));
   $("btn-home").addEventListener("click", () => show("home"));
   $("btn-back").addEventListener("click", () => show("home"));

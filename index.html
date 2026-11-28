@@ -32,14 +32,26 @@
     <header class="quiz-head">
       <button id="btn-back" class="icon-btn" aria-label="Back to home">‹</button>
       <div class="quiz-title"><span id="quiz-name"></span></div>
-      <div id="progress" class="progress" aria-live="polite">1 / 15</div>
+      <div class="quiz-meta">
+        <button type="button" id="btn-finish" class="finish-btn" aria-label="Finish session and see results so far">Finish</button>
+        <div id="progress" class="progress" aria-live="polite">1 / 15</div>
+      </div>
     </header>
     <div class="bar"><div id="bar-fill"></div></div>
     <div class="card-wrap">
       <div id="card" class="card" role="button" tabindex="0" aria-label="Flip card">
         <div class="face front">
           <div class="scene" id="scene">
-            <img id="fish-img" class="fish" alt="Mystery fish">
+            <div class="swimmer" id="swimmer">
+              <img id="fish-img" class="fish" alt="Mystery fish">
+              <div class="mouth" id="mouth" aria-hidden="true">
+                <span class="bubble b1"></span>
+                <span class="bubble b2"></span>
+                <span class="bubble b3"></span>
+                <span class="bubble b4"></span>
+                <span class="bubble b5"></span>
+              </div>
+            </div>
           </div>
           <div class="hint">Tap to flip</div>
         </div>

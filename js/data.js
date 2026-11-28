@@ -98,3 +98,91 @@ window.COLLECTIONS = [
     ["dwarf-gourami", "Dwarf Gourami", "Male dwarf gouramis build floating nests out of bubbles to hold their eggs."],
   ]},
 ];
+// Mouth anchors as [x%, y%] of each cutout, for bubbles. Auto-detected from the left of the head, then hand-tuned for odd shapes.
+window.MOUTHS = {
+  "atlantic-cod": [5.9, 52.0],
+  "haddock": [5.9, 56.7],
+  "pollock": [5.9, 52.5],
+  "atlantic-mackerel": [5.9, 55.9],
+  "atlantic-herring": [5.9, 53.3],
+  "atlantic-halibut": [5.9, 55.1],
+  "striped-bass": [5.9, 54.9],
+  "bluefin-tuna": [5.9, 55.9],
+  "monkfish": [10.0, 58.0],  /* tuned */
+  "atlantic-wolffish": [5.9, 58.8],
+  "lumpfish": [5.9, 56.6],
+  "winter-flounder": [5.9, 54.2],
+  "cunner": [5.9, 51.8],
+  "sea-raven": [5.9, 55.8],
+  "atlantic-redfish": [5.9, 54.6],
+  "brook-trout": [5.9, 58.6],
+  "brown-trout": [5.9, 54.0],
+  "rainbow-trout": [5.9, 49.9],
+  "atlantic-salmon": [5.9, 49.5],
+  "smallmouth-bass": [5.9, 50.1],
+  "chain-pickerel": [5.9, 53.8],
+  "yellow-perch": [6.1, 52.7],
+  "white-perch": [5.9, 53.8],
+  "american-eel": [5.9, 28.9],
+  "white-sucker": [6.6, 63.0],
+  "brown-bullhead": [8.5, 71.7],
+  "gaspereau": [5.9, 51.5],
+  "lake-whitefish": [5.9, 53.8],
+  "golden-shiner": [5.9, 50.4],
+  "clownfish": [5.9, 49.4],
+  "blue-tang": [5.9, 52.9],
+  "yellow-tang": [7.4, 58.3],
+  "mandarinfish": [5.9, 55.5],
+  "lionfish": [22.0, 52.0],  /* tuned */
+  "parrotfish": [5.9, 50.1],
+  "moorish-idol": [6.0, 60.9],
+  "porcupine-pufferfish": [5.9, 57.1],
+  "queen-angelfish": [5.9, 48.9],
+  "picasso-triggerfish": [5.9, 53.6],
+  "achilles-tang": [5.9, 51.2],
+  "threadfin-butterflyfish": [5.9, 54.3],
+  "royal-gramma": [5.9, 50.4],
+  "flame-angelfish": [5.9, 53.4],
+  "cleaner-wrasse": [5.9, 46.6],
+  "great-white-shark": [17.5, 62.0],  /* tuned */
+  "hammerhead": [32.0, 66.0],  /* tuned */
+  "whale-shark": [10.0, 51.5],  /* tuned */
+  "tiger-shark": [16.0, 58.0],  /* tuned */
+  "blue-shark": [16.0, 58.0],  /* tuned */
+  "porbeagle": [16.0, 58.0],  /* tuned */
+  "basking-shark": [14.0, 58.0],  /* tuned */
+  "greenland-shark": [16.0, 60.0],  /* tuned */
+  "nurse-shark": [10.5, 68.0],  /* tuned */
+  "manta-ray": [18.5, 52.0],  /* tuned */
+  "spotted-eagle-ray": [12.0, 47.5],  /* tuned */
+  "southern-stingray": [14.0, 50.0],  /* tuned */
+  "thornback-skate": [14.0, 50.5],  /* tuned */
+  "sawfish": [38.0, 60.0],  /* tuned */
+  "anglerfish": [22.0, 60.0],  /* tuned */
+  "ocean-sunfish": [6.5, 49.6],
+  "oarfish": [5.9, 46.6],
+  "gulper-eel": [11.0, 57.0],  /* tuned */
+  "blobfish": [6.0, 53.6],
+  "viperfish": [8.4, 66.2],
+  "fangtooth": [5.9, 60.9],
+  "barreleye": [12.0, 82.0],  /* tuned */
+  "hatchetfish": [6.0, 39.5],
+  "frilled-shark": [5.9, 52.5],
+  "coelacanth": [5.9, 51.1],
+  "sarcastic-fringehead": [14.0, 50.0],  /* tuned */
+  "leafy-seadragon": [8.0, 48.0],  /* tuned */
+  "betta": [8.9, 47.4],
+  "goldfish": [5.9, 52.0],
+  "freshwater-angelfish": [6.9, 43.7],
+  "neon-tetra": [5.9, 57.2],
+  "guppy": [5.9, 41.6],
+  "discus": [5.9, 55.9],
+  "oscar": [5.9, 52.9],
+  "corydoras": [7.8, 67.8],
+  "zebra-danio": [5.9, 53.6],
+  "molly": [5.9, 55.9],
+  "platy": [5.9, 50.0],
+  "pleco": [6.4, 70.5],
+  "cherry-barb": [5.9, 59.2],
+  "dwarf-gourami": [8.1, 38.8],
+};
