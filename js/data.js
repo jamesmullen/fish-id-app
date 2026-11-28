@@ -49,6 +49,7 @@ window.COLLECTIONS = [
     ["royal-gramma", "Royal Gramma", "Royal grammas often swim upside down under overhangs, orienting to the nearest surface."],
     ["flame-angelfish", "Flame Angelfish", "Flame angelfish are dwarf angels, growing only about 10 cm long."],
     ["cleaner-wrasse", "Bluestreak Cleaner Wrasse", "Cleaner wrasse run cleaning stations where bigger fish line up to have parasites picked off."],
+    ["green-moray", "Green Moray", "A green moray's skin is actually brown; a yellow mucus coating is what makes it look green."],
   ]},
   { id: "sharks", title: "Sharks and Rays", emoji: "🦈", bg: "ocean", fish: [
     ["great-white-shark", "Great White Shark", "Great whites are tracked off Nova Scotia every summer and fall."],
@@ -144,6 +145,7 @@ window.MOUTHS = {
   "royal-gramma": [5.9, 50.4],
   "flame-angelfish": [5.9, 53.4],
   "cleaner-wrasse": [5.9, 46.6],
+  "green-moray": [8.0, 52.0],  /* open gape */
   "great-white-shark": [17.5, 62.0],  /* tuned */
   "hammerhead": [32.0, 66.0],  /* tuned */
   "whale-shark": [10.0, 51.5],  /* tuned */

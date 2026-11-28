@@ -1,4 +1,4 @@
-const CACHE = 'fish-id-v8';
+const CACHE = 'fish-id-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -55,6 +55,7 @@ const ASSETS = [
   './img/fish/golden-shiner.webp',
   './img/fish/goldfish.webp',
   './img/fish/great-white-shark.webp',
+  './img/fish/green-moray.webp',
   './img/fish/greenland-shark.webp',
   './img/fish/gulper-eel.webp',
   './img/fish/guppy.webp',
