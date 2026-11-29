@@ -83,29 +83,6 @@
         tone(c, 165, t + 0.16, 0.36, "square", 0.06, 110);
       });
     },
-    splash(level) {
-      const boost = level >= 3 ? 1.15 : level >= 2 ? 1 : 0.85;
-      return withCtx((c, t) => {
-        const len = 0.42;
-        const buf = c.createBuffer(1, Math.ceil(c.sampleRate * len), c.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < d.length; i++) {
-          const env = Math.pow(1 - i / d.length, 1.6);
-          d[i] = (Math.random() * 2 - 1) * env;
-        }
-        const src = c.createBufferSource(); src.buffer = buf;
-        const lp = c.createBiquadFilter(); lp.type = "lowpass";
-        lp.frequency.setValueAtTime(1400, t); lp.frequency.exponentialRampToValueAtTime(400, t + len);
-        const g = c.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.16 * boost, t + 0.018);
-        g.gain.exponentialRampToValueAtTime(0.001, t + len);
-        src.connect(lp).connect(g).connect(c.destination); src.start(t);
-        tone(c, 520, t + 0.04, 0.12, "sine", 0.05 * boost, 240);
-        tone(c, 780, t + 0.11, 0.1, "sine", 0.035 * boost, 360);
-        tone(c, 240, t, 0.22, "triangle", 0.04 * boost, 90);
-      });
-    },
     _ready: ready,
     _ctx() { return ctx; },
   };

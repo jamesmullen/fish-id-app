@@ -17,7 +17,6 @@
   function show(id) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
     window.scrollTo(0, 0);
-    if (id !== "results" && window.Splash) Splash.stop();
   }
 
   // Home
@@ -188,7 +187,6 @@
     $("score-msg").textContent = scoreMsg(pct);
     show("results");
     updatePracticeBtn();
-    if (window.Splash) Splash.play({ pct: pct, answered: deck.length, slugs: deck.map((f) => f.slug) });
   }
 
   function finishEarly() {
@@ -215,7 +213,6 @@
     $("score-msg").textContent = scoreMsg(pct);
     show("results");
     updatePracticeBtn();
-    if (window.Splash) Splash.play({ pct: pct, answered: answered, slugs: deck.slice(0, answered).map((f) => f.slug) });
   }
   $("btn-finish").addEventListener("click", finishEarly);
   $("btn-practice").addEventListener("click", practiceMissed);
