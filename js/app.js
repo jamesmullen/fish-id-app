@@ -17,7 +17,6 @@
   function show(id) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
     window.scrollTo(0, 0);
-    if (id !== "quiz" && window.Wave) Wave.stop();
     if (id !== "results" && window.Splash) Splash.stop();
   }
 
@@ -145,15 +144,11 @@
     $("bar-fill").style.width = `${(idx / deck.length) * 100}%`;
     card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
     preload(idx + 1);
-    if (window.Wave) {
-      Wave.sync({ scene: $("scene"), img: $("fish-img"), card: card, bgSrc: "img/bg/" + f.bg + ".webp", mouth: f.mouth });
-    }
   }
 
   function flip() {
     if (flipped || busy) return;
     flipped = true;
-    if (window.Wave) Wave.pause();
     Sound.flip();
     $("card").classList.add("flipped");
     setTimeout(() => { $("answer").classList.add("show"); $("answer").setAttribute("aria-hidden", "false"); }, 350);

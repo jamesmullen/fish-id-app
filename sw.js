@@ -1,4 +1,4 @@
-const CACHE = 'fish-id-v11';
+const CACHE = 'fish-id-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,6 @@ const ASSETS = [
   './css/style.css',
   './js/data.js',
   './js/sound.js',
-  './js/wave.js',
   './js/splash.js',
   './js/app.js',
   './icons/apple-touch-icon.png',

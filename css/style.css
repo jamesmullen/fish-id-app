@@ -73,7 +73,7 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
 }
 .bar{height:6px;border-radius:6px;background:rgba(47,93,80,.15);margin:12px 2px 0;overflow:hidden}
 #bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--moss2),var(--sea));border-radius:6px;transition:width .4s ease}
-.card-wrap{flex:1;display:flex;align-items:center;justify-content:center;perspective:1400px;padding:16px 0 8px;position:relative}
+.card-wrap{flex:1;display:flex;align-items:center;justify-content:center;perspective:1400px;padding:16px 0 8px}
 .card{position:relative;width:100%;aspect-ratio:3/4;max-height:calc(100dvh - 250px);max-width:calc((100dvh - 250px)*.75);
   -webkit-transform-style:preserve-3d;transform-style:preserve-3d;
   transition:transform .6s cubic-bezier(.3,.7,.3,1.15);cursor:pointer;outline:none}
@@ -100,13 +100,6 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 0 40px rgba(0,0,0,.18)}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(130% 90% at 50% 45%, transparent 55%, rgba(30,30,20,.28))}
-#wave-layer{position:absolute;display:none;pointer-events:none;z-index:3;overflow:hidden;border-radius:16px;
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 0 40px rgba(0,0,0,.18)}
-#wave-layer.on{display:block}
-#wave-layer::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(130% 90% at 50% 45%, transparent 55%, rgba(30,30,20,.28))}
-#wave-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#wave-layer .mouth{z-index:2}
 .swimmer{position:relative;z-index:1;width:92%;max-height:80%;display:flex;align-items:center;justify-content:center;
   animation:bob 4.5s ease-in-out infinite;pointer-events:none;
   -webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -180,5 +173,5 @@ h1{margin:0;font-size:2.2rem;letter-spacing:.5px;color:var(--moss);font-weight:7
 .btn:active{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){
   .card{transition-duration:.01s}.fish,.swimmer{animation:none}.mouth{display:none}
-  #wave-layer,#splash-canvas{display:none!important}
+  #splash-canvas{display:none!important}
 }
