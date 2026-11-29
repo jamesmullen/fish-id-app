@@ -6,6 +6,8 @@
   const LIST = COLLECTIONS.concat([RANDOM]);
 
   let deck = [], idx = 0, right = 0, current = null, flipped = false, busy = false, advanceTimer = null;
+  let missed = [];
+  let retryFrom = null;
 
   function shuffle(a) {
     a = a.slice();
@@ -15,6 +17,8 @@
   function show(id) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
     window.scrollTo(0, 0);
+    if (id !== "quiz" && window.Wave) Wave.stop();
+    if (id !== "results" && window.Splash) Splash.stop();
   }
 
   // Home
@@ -58,11 +62,41 @@
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     const count = n != null ? n : (c.count || 10);
     current = Object.assign({}, c, { count });
+    retryFrom = { c: c, n: count };
+    missed = [];
     deck = deal(current);
     idx = 0; right = 0; flipped = false; busy = false;
     $("quiz-name").textContent = current.title;
     show("quiz");
     render();
+  }
+
+  function practiceMissed() {
+    const pool = shuffle(missed.slice());
+    if (!pool.length) return;
+    missed = [];
+    const title = (retryFrom && retryFrom.c && retryFrom.c.title) || (current && current.title) || "";
+    current = Object.assign({}, (retryFrom && retryFrom.c) || current || {}, { count: pool.length, title: title });
+    deck = pool;
+    idx = 0; right = 0; flipped = false; busy = false;
+    $("quiz-name").textContent = title;
+    show("quiz");
+    render();
+  }
+
+  function updatePracticeBtn() {
+    const btn = $("btn-practice");
+    if (!btn) return;
+    const n = missed.length;
+    if (n > 0) {
+      btn.hidden = false;
+      btn.textContent = "Practice the ones I missed (" + n + ")";
+      $("btn-retry").classList.remove("primary");
+      btn.classList.add("primary");
+    } else {
+      btn.hidden = true;
+      $("btn-retry").classList.add("primary");
+    }
   }
 
   function placeMouth(mouth) {
@@ -111,11 +145,15 @@
     $("bar-fill").style.width = `${(idx / deck.length) * 100}%`;
     card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
     preload(idx + 1);
+    if (window.Wave) {
+      Wave.sync({ scene: $("scene"), img: $("fish-img"), card: card, bgSrc: "img/bg/" + f.bg + ".webp", mouth: f.mouth });
+    }
   }
 
   function flip() {
     if (flipped || busy) return;
     flipped = true;
+    if (window.Wave) Wave.pause();
     Sound.flip();
     $("card").classList.add("flipped");
     setTimeout(() => { $("answer").classList.add("show"); $("answer").setAttribute("aria-hidden", "false"); }, 350);
@@ -126,7 +164,7 @@
   function answer(ok) {
     if (!flipped || busy) return;
     busy = true;
-    if (ok) { right++; Sound.correct(); } else Sound.wrong();
+    if (ok) { right++; Sound.correct(); } else { missed.push(deck[idx]); Sound.wrong(); }
     const card = $("card");
     card.classList.add(ok ? "good" : "bad");
     $("answer").classList.remove("show");
@@ -154,6 +192,8 @@
     $("score-detail").textContent = `${right} of ${deck.length} correct · ${current.title}`;
     $("score-msg").textContent = scoreMsg(pct);
     show("results");
+    updatePracticeBtn();
+    if (window.Splash) Splash.play({ pct: pct, answered: deck.length, slugs: deck.map((f) => f.slug) });
   }
 
   function finishEarly() {
@@ -169,6 +209,7 @@
       $("score-detail").textContent = "No cards answered yet";
       $("score-msg").textContent = "Retry for a fresh deal, or head home when you're ready.";
       show("results");
+      updatePracticeBtn();
       return;
     }
     if (answered >= deck.length) { finish(); return; }
@@ -178,9 +219,15 @@
     $("score-detail").textContent = `${right} of ${answered} correct, ${pct}%`;
     $("score-msg").textContent = scoreMsg(pct);
     show("results");
+    updatePracticeBtn();
+    if (window.Splash) Splash.play({ pct: pct, answered: answered, slugs: deck.slice(0, answered).map((f) => f.slug) });
   }
   $("btn-finish").addEventListener("click", finishEarly);
-  $("btn-retry").addEventListener("click", () => start(current));
+  $("btn-practice").addEventListener("click", practiceMissed);
+  $("btn-retry").addEventListener("click", () => {
+    if (retryFrom) start(retryFrom.c, retryFrom.n);
+    else start(current);
+  });
   $("btn-home").addEventListener("click", () => show("home"));
   $("btn-back").addEventListener("click", () => show("home"));
 

@@ -68,6 +68,7 @@
           </div>
         </div>
       </div>
+      <div id="wave-layer" aria-hidden="true"><canvas id="wave-canvas"></canvas></div>
     </div>
     <div id="answer" class="answer" aria-hidden="true">
       <button id="btn-wrong" class="ans wrong" aria-label="I got it wrong">✗</button>
@@ -76,12 +77,14 @@
   </section>
 
   <section id="results" class="screen" aria-label="Results">
+    <canvas id="splash-canvas" aria-hidden="true"></canvas>
     <div class="results-card">
       <p class="res-label">You scored</p>
       <div id="score-pct" class="pct">0%</div>
       <p id="score-detail" class="res-detail"></p>
       <p id="score-msg" class="res-msg"></p>
       <div class="res-btns">
+        <button id="btn-practice" class="btn primary" hidden>Practice the ones I missed</button>
         <button id="btn-retry" class="btn primary">Retry</button>
         <button id="btn-home" class="btn">Home</button>
       </div>
@@ -91,6 +94,8 @@
 </div>
 <script src="js/data.js"></script>
 <script src="js/sound.js"></script>
+<script src="js/wave.js"></script>
+<script src="js/splash.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
