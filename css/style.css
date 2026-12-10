@@ -46,10 +46,13 @@ h1 span:nth-child(6){color:#ffe066}h1 span:nth-child(7){color:#d4c4ff}
 .collections{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:22px}
 .coll{display:block;background:#fff;border-radius:34px;overflow:hidden;
   box-shadow:0 8px 0 rgba(16,48,107,.32),0 16px 26px rgba(10,40,100,.28)}
-.coll-art{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:128px;
+/* The pack pictures are 4:3 paintings. A 4:3 picture area shows the whole painting, as the v15 thumbnails did;
+   the fish cutout is positioned absolutely so it cannot stretch the picture area taller or wider. */
+.coll-art{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:auto;aspect-ratio:4/3;overflow:hidden;
   background-size:cover;background-position:center;box-shadow:inset 0 -6px 0 rgba(255,255,255,.35)}
-.coll-art img{height:112%;width:auto;max-width:70%;object-fit:contain;margin-top:6px;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
-.dice{font-size:4.6rem;line-height:1;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
+.coll-art img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:92%;width:auto;max-width:80%;object-fit:contain;
+  filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
+.dice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:4.6rem;line-height:1;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
 .coll-emoji{position:absolute;left:12px;top:10px;width:58px;height:58px;border-radius:50%;background:#fff;
   display:flex;align-items:center;justify-content:center;font-size:2rem;line-height:1;box-shadow:0 4px 0 rgba(16,48,107,.28)}
 .coll-text{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 10px;padding:14px 14px 16px}
@@ -211,3 +214,30 @@ h1 span:nth-child(6){color:#ffe066}h1 span:nth-child(7){color:#d4c4ff}
 .card:not(.flipped) .back,.card.flipped .front{visibility:hidden}
 .card.no-anim .face{-webkit-transition:none!important;transition:none!important}
 @media (prefers-reduced-motion: reduce){.face{-webkit-transition:none!important;transition:none!important}}
+
+/* Short phones: trim the home header so the first pack's 5 / 10 / All buttons stay on screen with the taller 4:3 pictures. */
+@media (max-height: 700px){
+  #home .home-head{padding:0}
+  #home .logo{width:56px;height:56px;border-radius:20px}
+  #home h1{font-size:2.7rem;margin:2px 0 0}
+  #home .tag{margin:6px 0 0;font-size:1rem;padding:6px 14px}
+  #home .collections{margin-top:14px;gap:18px}
+  #home .coll-text{padding:10px 14px 12px}
+  #home .len-btn{min-height:60px}
+}
+@media (max-height: 600px){
+  #home{padding-top:calc(8px + var(--safe-t))}
+  #home .logo{width:46px;height:46px;border-radius:16px}
+  #home h1{font-size:2.3rem}
+  #home .tag{margin-top:5px;font-size:.95rem;padding:5px 12px}
+  #home .collections{margin-top:10px;gap:14px}
+  #home .coll-text{padding:8px 12px 10px}
+  #home .len-btn{min-height:54px}
+}
+
+/* "New version" chip, only shown if an update arrives while a quiz is in progress. */
+.update-chip{position:fixed;left:50%;bottom:calc(18px + var(--safe-b));transform:translateX(-50%);z-index:50;
+  padding:12px 22px;border-radius:999px;background:var(--sun);color:var(--navy);font-weight:700;font-size:1.15rem;white-space:nowrap;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.45),0 6px 0 var(--sun-d),0 12px 22px rgba(10,40,100,.3)}
+.update-chip:active{transform:translateX(-50%) translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),0 2px 0 var(--sun-d)}
+.update-chip[hidden]{display:none}

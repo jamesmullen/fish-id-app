@@ -18,6 +18,7 @@
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
     window.scrollTo(0, 0);
     if (id !== "results") cancelResultSong();
+    if (window.__fishIdConsiderUpdate) window.__fishIdConsiderUpdate();
   }
 
   // Results songs: success at 50% or better, the sad-trombone fail below 50%.
@@ -254,6 +255,67 @@
   $("btn-back").addEventListener("click", () => show("home"));
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // Update reliability: one open should get the newest version.
+    // When a new service worker takes over from an older one, reload once, but only while the
+    // child is on the home or results screen. Mid-quiz the reload waits, and a small chip lets
+    // them update straight away if they want to.
+    // Was this page already controlled by a service worker when it loaded? If not, the first
+    // controllerchange is the very first install and must not reload. (Updated on that first event.)
+    let hadController = !!navigator.serviceWorker.controller;
+    let updatePending = false;
+    let reloading = false;
+    const chip = $("update-chip");
+
+    function onSafeScreen() {
+      const active = document.querySelector(".screen.active");
+      return !active || active.id === "home" || active.id === "results";
+    }
+    // Loop guard: if this page load is itself the automatic update reload (flag set just before
+    // reloading), don't reload again. A fresh open or a later update is not blocked.
+    let cameFromUpdateReload = false;
+    try {
+      cameFromUpdateReload = sessionStorage.getItem("fish-id-update-reload") === "1";
+      sessionStorage.removeItem("fish-id-update-reload");
+    } catch (e) {}
+    // The guard only covers the moments right after the automatic reload, when the new worker
+    // may still be settling. After that, a later update can reload normally.
+    if (cameFromUpdateReload) setTimeout(() => { cameFromUpdateReload = false; considerUpdate(); }, 5000);
+    function reloadForUpdate() {
+      if (reloading || cameFromUpdateReload) return;
+      reloading = true;
+      try { sessionStorage.setItem("fish-id-update-reload", "1"); } catch (e) {}
+      location.reload();
+    }
+    function considerUpdate() {
+      if (!updatePending || reloading) return;
+      if (onSafeScreen()) reloadForUpdate();
+      else if (chip) chip.hidden = false;
+    }
+    window.__fishIdConsiderUpdate = considerUpdate;
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // The very first install (no previous controller) must not reload.
+      if (!hadController) { hadController = true; return; }
+      updatePending = true;
+      considerUpdate();
+    });
+    if (chip) chip.addEventListener("click", reloadForUpdate);
+
+    let registration = null;
+    function checkForUpdate() {
+      if (registration) registration.update().catch(() => {});
+    }
+    const register = () => {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+        registration = reg;
+        checkForUpdate();
+      }).catch(() => {});
+    };
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkForUpdate();
+    });
+    window.addEventListener("pageshow", checkForUpdate);
   }
 })();

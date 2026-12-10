@@ -1,4 +1,4 @@
-const CACHE = 'fish-id-v16';
+const CACHE = 'fish-id-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -108,20 +108,68 @@ const ASSETS = [
   './img/fish/yellow-perch.webp',
   './img/fish/zebra-danio.webp',
 ];
+// Precache with cache: 'reload' so GitHub Pages' max-age=600 HTTP cache cannot put a stale
+// copy of a file into a brand-new cache version.
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(ASSETS.map((url) =>
+        fetch(new Request(url, { cache: 'reload' })).then((res) => {
+          if (!res.ok) throw new Error('Precache failed: ' + url + ' (' + res.status + ')');
+          return c.put(url, res);
+        })
+      )))
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
-      if (res.ok && new URL(e.request.url).origin === location.origin) {
-        const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy));
-      }
+
+// Pages, scripts, styles and the manifest: network first (revalidating past the HTTP cache),
+// falling back to the cached copy when offline. Images and fonts: cache first.
+function isNetworkFirst(request, url) {
+  if (request.mode === 'navigate') return true;
+  const path = url.pathname;
+  if (path.endsWith('/')) return true;
+  return /\.(html|js|css|json|webmanifest)$/i.test(path);
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    // 'reload' always goes to the network, so a max-age=600 copy in the HTTP cache can't be reused.
+    const res = await fetch(request.url, { cache: 'reload', credentials: 'same-origin', redirect: 'follow' });
+    if (res && res.ok) {
+      cache.put(request.url, res.clone()).catch(() => {});
       return res;
-    }).catch(() => caches.match('./index.html')))
-  );
+    }
+    const hit = await cache.match(request, { ignoreSearch: true });
+    return hit || res;
+  } catch (err) {
+    const hit = await cache.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+    if (request.mode === 'navigate') {
+      const home = await cache.match('./index.html', { ignoreSearch: true });
+      if (home) return home;
+    }
+    throw err;
+  }
+}
+
+async function cacheFirst(request) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(request, { ignoreSearch: true });
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (res && res.ok) cache.put(request.url, res.clone()).catch(() => {});
+  return res;
+}
+
+self.addEventListener('fetch', (e) => {
+  const request = e.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== location.origin) return;
+  e.respondWith(isNetworkFirst(request, url) ? networkFirst(request) : cacheFirst(request));
 });
