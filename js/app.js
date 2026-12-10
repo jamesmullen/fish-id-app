@@ -27,7 +27,12 @@
   function cancelResultSong() {
     if (resultSongTimer) { clearTimeout(resultSongTimer); resultSongTimer = null; }
   }
+  function paintStars(pct) {
+    const n = pct == null ? 0 : pct >= 80 ? 3 : pct >= 50 ? 2 : 1;
+    Array.from($("stars").children).forEach((s, i) => s.classList.toggle("on", i < n));
+  }
   function scheduleResultSong(pct) {
+    paintStars(pct);
     cancelResultSong();
     resultSongTimer = setTimeout(() => {
       resultSongTimer = null;
@@ -49,16 +54,17 @@
     const art = isRandom
       ? `<span class="dice" aria-hidden="true">🎲</span>`
       : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`;
-    const sub = isRandom ? `<span class="coll-count">from all ${ALL.length} fish</span>` : "";
+    const sub = `<span class="coll-count">${isRandom ? "all " + ALL.length + " fish" : total + " fish"}</span>`;
     const thirdN = isRandom ? 20 : total;
-    const thirdLabel = isRandom ? "20" : `All (${total})`;
+    const thirdLabel = isRandom ? "20" : "All";
+    const badge = isRandom ? "✨" : c.emoji;
     row.innerHTML =
-      `<span class="coll-art" style="background-image:url(img/bg/${c.bg}.webp)">${art}</span>` +
+      `<span class="coll-art" style="background-image:url(img/bg/${c.bg}.webp)">${art}<span class="coll-emoji" aria-hidden="true">${badge}</span></span>` +
       `<span class="coll-text"><span class="coll-title">${c.title}</span>${sub}` +
       `<span class="coll-lens" role="group" aria-label="Choose how many ${c.title} cards">` +
       `<button type="button" class="len-btn" data-n="5">5</button>` +
       `<button type="button" class="len-btn" data-n="10">10</button>` +
-      `<button type="button" class="len-btn" data-n="${thirdN}">${thirdLabel}</button>` +
+      `<button type="button" class="len-btn" data-n="${thirdN}"${isRandom ? "" : ` aria-label="All (${total})"`}>${thirdLabel}</button>` +
       `</span></span>`;
     row.querySelectorAll(".len-btn").forEach((btn) => {
       btn.addEventListener("click", () => { Sound.unlock(); start(c, Number(btn.dataset.n)); });
@@ -156,7 +162,11 @@
     placeMouth(f.mouth);
     $("fish-name").textContent = f.name;
     $("fish-fact").textContent = f.fact;
-    $("progress").textContent = `${idx + 1} / ${deck.length}`;
+    $("progress").textContent = `${idx + 1} of ${deck.length}`;
+    const dots = $("dots");
+    dots.classList.toggle("many", deck.length > 10);
+    if (dots.children.length !== deck.length) dots.innerHTML = deck.map(() => '<span class="dot"></span>').join("");
+    Array.from(dots.children).forEach((d, i) => { d.className = "dot" + (i < idx ? " done" : i === idx ? " now" : ""); });
     $("bar-fill").style.width = `${(idx / deck.length) * 100}%`;
     card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
     preload(idx + 1);
@@ -221,7 +231,8 @@
       $("score-msg").textContent = "Retry for a fresh deal, or head home when you're ready.";
       show("results");
       updatePracticeBtn();
-      return; // nothing answered: no song
+      paintStars(null); // nothing answered: no stars, no song
+      return;
     }
     if (answered >= deck.length) { finish(); return; }
     const pct = Math.round((right / answered) * 100);

@@ -1,9 +1,12 @@
-const CACHE = 'fish-id-v15';
+const CACHE = 'fish-id-v16';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/style.css',
+  './fonts/fredoka-500.ttf',
+  './fonts/fredoka-600.ttf',
+  './fonts/fredoka-700.ttf',
   './js/data.js',
   './js/sound.js',
   './js/app.js',

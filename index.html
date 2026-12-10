@@ -5,38 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Fish ID</title>
 <meta name="description" content="Painted fish flash cards: learn to identify fish from Nova Scotia and around the world.">
-<meta name="theme-color" content="#2f5d50">
+<meta name="theme-color" content="#2f9cf0">
 <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fish ID">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fish ID">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="theme-a">
+<div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="app">
 
   <section id="home" class="screen active" aria-label="Collections">
     <header class="home-head">
       <div class="logo" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div>
-      <h1>Fish ID</h1>
-      <p class="tag">Painted flash cards. Tap a collection to start.</p>
+      <h1><span>F</span><span>i</span><span>s</span><span>h</span> <span>I</span><span>D</span></h1>
+      <p class="tag">Pick a pack, then tap a number to play!</p>
     </header>
     <ul id="collections" class="collections"></ul>
-    <footer class="foot">Tap the card to flip it, then mark ✓ or ✗</footer>
+    <footer class="foot"><span class="foot-ic" aria-hidden="true">👆</span><span>Tap the card to flip it, then mark ✓ or ✗</span></footer>
   </section>
 
   <section id="quiz" class="screen" aria-label="Quiz">
     <header class="quiz-head">
-      <button id="btn-back" class="icon-btn" aria-label="Back to home">‹</button>
+      <button id="btn-back" class="icon-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <div class="quiz-title"><span id="quiz-name"></span></div>
-      <div class="quiz-meta">
-        <button type="button" id="btn-finish" class="finish-btn" aria-label="Finish session and see results so far">Finish</button>
-        <div id="progress" class="progress" aria-live="polite">1 / 15</div>
-      </div>
+      <button type="button" id="btn-finish" class="finish-btn" aria-label="Finish session and see results so far"><span class="flag" aria-hidden="true">🏁</span>Finish</button>
     </header>
+    <div class="prog-row">
+      <div id="progress" class="progress" aria-live="polite">1 of 15</div>
+      <div id="dots" class="dots" aria-hidden="true"></div>
+    </div>
     <div class="bar"><div id="bar-fill"></div></div>
     <div class="card-wrap">
       <div id="card" class="card" role="button" tabindex="0" aria-label="Flip card">
@@ -53,7 +57,7 @@
               </div>
             </div>
           </div>
-          <div class="hint">Tap to flip</div>
+          <div class="hint"><span class="hint-pill"><span aria-hidden="true">👆</span> Tap to flip!</span></div>
         </div>
         <div class="face back">
           <div class="back-inner">
@@ -70,21 +74,48 @@
       </div>
     </div>
     <div id="answer" class="answer" aria-hidden="true">
-      <button id="btn-wrong" class="ans wrong" aria-label="I got it wrong">✗</button>
-      <button id="btn-right" class="ans right" aria-label="I got it right">✓</button>
+      <button id="btn-wrong" class="ans wrong" aria-label="I got it wrong">
+        <span class="ans-face"><svg viewBox="-8 -8 116 116" aria-hidden="true">
+          <circle class="f-bg" cx="50" cy="50" r="46"/>
+          <ellipse class="f-ink" cx="35" cy="42" rx="5.5" ry="8"/><ellipse class="f-ink" cx="65" cy="42" rx="5.5" ry="8"/>
+          <path class="f-brow" d="M23 34 L43 26 M77 34 L57 26" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse class="f-mouth" cx="50" cy="71" rx="9" ry="11"/>
+          <circle class="f-cheek" cx="22" cy="60" r="7"/><circle class="f-cheek" cx="78" cy="60" r="7"/>
+          <circle class="f-badge" cx="84" cy="16" r="19"/>
+          <path d="M76 8 L92 24 M92 8 L76 24" class="f-sym" fill="none" stroke-width="6.5" stroke-linecap="round"/>
+        </svg></span>
+        <span class="ans-label">Oops!</span>
+      </button>
+      <button id="btn-right" class="ans right" aria-label="I got it right">
+        <span class="ans-face"><svg viewBox="-8 -8 116 116" aria-hidden="true">
+          <circle class="f-bg" cx="50" cy="50" r="46"/>
+          <ellipse class="f-ink" cx="35" cy="40" rx="5.5" ry="8"/><ellipse class="f-ink" cx="65" cy="40" rx="5.5" ry="8"/>
+          <path class="f-mouth" d="M27 56 Q50 90 73 56 Z"/>
+          <circle class="f-cheek" cx="22" cy="60" r="7"/><circle class="f-cheek" cx="78" cy="60" r="7"/>
+          <circle class="f-badge" cx="84" cy="16" r="19"/>
+          <path d="M74 17 L82 25 L95 8" class="f-sym" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></span>
+        <span class="ans-label">Got it!</span>
+      </button>
     </div>
   </section>
 
   <section id="results" class="screen" aria-label="Results">
     <div class="results-card">
+      <div class="res-mascot" aria-hidden="true">🐠</div>
       <p class="res-label">You scored</p>
+      <div id="stars" class="stars" aria-hidden="true">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.8 7.4.8-5.5 5 1.6 7.3L12 17.9 5.4 22.7 7 15.4l-5.5-5 7.4-.8z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.8 7.4.8-5.5 5 1.6 7.3L12 17.9 5.4 22.7 7 15.4l-5.5-5 7.4-.8z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.8 7.4.8-5.5 5 1.6 7.3L12 17.9 5.4 22.7 7 15.4l-5.5-5 7.4-.8z"/></svg>
+      </div>
       <div id="score-pct" class="pct">0%</div>
       <p id="score-detail" class="res-detail"></p>
       <p id="score-msg" class="res-msg"></p>
       <div class="res-btns">
         <button id="btn-practice" class="btn primary" hidden>Practice the ones I missed</button>
-        <button id="btn-retry" class="btn primary">Retry</button>
-        <button id="btn-home" class="btn">Home</button>
+        <button id="btn-retry" class="btn primary">🔁 Retry</button>
+        <button id="btn-home" class="btn">🏠 Home</button>
       </div>
     </div>
   </section>
