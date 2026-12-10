@@ -17,6 +17,23 @@
   function show(id) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
     window.scrollTo(0, 0);
+    if (id !== "results") cancelResultSong();
+  }
+
+  // Results songs: success at 50% or better, the sad-trombone fail below 50%.
+  // Delayed so the final ✓/✗ sound finishes first; one pending song at a time.
+  const RESULT_SONG_DELAY = 300;
+  let resultSongTimer = null;
+  function cancelResultSong() {
+    if (resultSongTimer) { clearTimeout(resultSongTimer); resultSongTimer = null; }
+  }
+  function scheduleResultSong(pct) {
+    cancelResultSong();
+    resultSongTimer = setTimeout(() => {
+      resultSongTimer = null;
+      if (!$("results").classList.contains("active")) return;
+      if (pct >= 50) Sound.success(); else Sound.fail();
+    }, RESULT_SONG_DELAY);
   }
 
   // Home
@@ -187,6 +204,7 @@
     $("score-msg").textContent = scoreMsg(pct);
     show("results");
     updatePracticeBtn();
+    scheduleResultSong(pct);
   }
 
   function finishEarly() {
@@ -203,7 +221,7 @@
       $("score-msg").textContent = "Retry for a fresh deal, or head home when you're ready.";
       show("results");
       updatePracticeBtn();
-      return;
+      return; // nothing answered: no song
     }
     if (answered >= deck.length) { finish(); return; }
     const pct = Math.round((right / answered) * 100);
@@ -213,6 +231,7 @@
     $("score-msg").textContent = scoreMsg(pct);
     show("results");
     updatePracticeBtn();
+    scheduleResultSong(pct);
   }
   $("btn-finish").addEventListener("click", finishEarly);
   $("btn-practice").addEventListener("click", practiceMissed);

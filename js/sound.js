@@ -132,6 +132,112 @@
     }
   }
 
+  // End-of-session songs for the results screen (same synth as the approved previews).
+  function successSong(c, t) {
+    const master = c.createGain();
+    master.gain.setValueAtTime(0.7, t);
+    master.connect(c.destination);
+  
+    function tone(freq, start, dur, type, vol, attack) {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, start);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(vol, start + (attack || 0.012));
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      o.connect(g).connect(master);
+      o.start(start);
+      o.stop(start + dur + 0.02);
+    }
+  
+    // Bouncy rising run
+    tone(783.99, t + 0.00, 0.22, "triangle", 0.26); // G5
+    tone(1046.50, t + 0.14, 0.22, "triangle", 0.26); // C6
+    tone(1318.51, t + 0.28, 0.22, "triangle", 0.26); // E6
+    tone(1567.98, t + 0.42, 0.30, "triangle", 0.28); // G6
+    tone(1318.51, t + 0.60, 0.16, "triangle", 0.18); // E6 (little turn)
+  
+    // Final bright C major chord, sustained
+    const ch = t + 0.74;
+    tone(523.25, ch, 1.35, "triangle", 0.20, 0.02); // C5
+    tone(659.25, ch, 1.35, "triangle", 0.18, 0.02); // E5
+    tone(783.99, ch, 1.35, "triangle", 0.18, 0.02); // G5
+    tone(1046.50, ch, 1.30, "triangle", 0.16, 0.02); // C6
+    tone(2093.00, ch, 1.10, "sine", 0.08, 0.02); // C7 shimmer
+  
+    // Light sparkle on top
+    const sp = [2093.00, 2637.02, 3135.96, 2637.02, 3135.96, 4186.01];
+    sp.forEach((f, i) => tone(f, t + 0.80 + i * 0.10, 0.18, "sine", 0.035));
+  }
+
+  function failSongV2(c, t) {
+    const master = c.createGain();
+    master.gain.setValueAtTime(0.7, t);
+    master.connect(c.destination);
+  
+    // One brass note: two slightly detuned sawtooths into a lowpass filter,
+    // with a pitch bend down over the note (the "wah" sag).
+    function brass(freq, start, dur, vol, bendTo, opts) {
+      opts = opts || {};
+      const lp = c.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.Q.value = opts.q || 2.5;
+      // filter opens quickly then closes: "wah" brass attack
+      lp.frequency.setValueAtTime(300, start);
+      lp.frequency.linearRampToValueAtTime(opts.bright || 1400, start + 0.06);
+      lp.frequency.exponentialRampToValueAtTime(opts.dull || 500, start + dur);
+  
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(vol, start + 0.035);
+      g.gain.setValueAtTime(vol, start + Math.max(0.05, dur - 0.12));
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  
+      lp.connect(g).connect(master);
+  
+      const oscs = [];
+      [-7, 7].forEach((cents) => {
+        const o = c.createOscillator();
+        o.type = "sawtooth";
+        o.detune.setValueAtTime(cents, start);
+        o.frequency.setValueAtTime(freq, start);
+        if (bendTo) {
+          // hold pitch briefly, then bend down over the rest of the note
+          o.frequency.setValueAtTime(freq, start + dur * 0.35);
+          o.frequency.exponentialRampToValueAtTime(bendTo, start + dur);
+        }
+        o.connect(lp);
+        o.start(start);
+        o.stop(start + dur + 0.05);
+        oscs.push(o);
+      });
+      return { oscs, lp };
+    }
+  
+    // Three chromatic steps down, each with a clear sag
+    brass(261.63, t + 0.00, 0.42, 0.34, 246.94, { bright: 1500 }); // C4  -> B3
+    brass(246.94, t + 0.46, 0.42, 0.34, 233.08, { bright: 1400 }); // B3  -> Bb3
+    brass(233.08, t + 0.92, 0.42, 0.34, 220.00, { bright: 1300 }); // Bb3 -> A3
+  
+    // Long final "wahhh": A3 drooping toward F3, with wobbling vibrato
+    const fs = t + 1.40;
+    const fd = 1.00;
+    const fin = brass(220.00, fs, fd, 0.36, 174.61, { bright: 1200, dull: 380, q: 3 });
+    fin.oscs.forEach((o) => {
+      const lfo = c.createOscillator();
+      const depth = c.createGain();
+      lfo.type = "sine";
+      lfo.frequency.setValueAtTime(5.5, fs);
+      lfo.frequency.linearRampToValueAtTime(6.5, fs + fd); // wobble speeds up slightly
+      depth.gain.setValueAtTime(0, fs);
+      depth.gain.linearRampToValueAtTime(35, fs + 0.25);   // vibrato fades in, ±35 cents
+      depth.gain.linearRampToValueAtTime(55, fs + fd);     // and widens toward the end
+      lfo.connect(depth).connect(o.detune);
+      lfo.start(fs);
+      lfo.stop(fs + fd + 0.05);
+    });
+  }
+
   const Sound = {
     unlock() { return unlockInGesture(); },
     flip() {
@@ -158,6 +264,8 @@
         tone(c, 165, t + 0.16, 0.36, "square", 0.06, 110);
       });
     },
+    success() { return withCtx((c, t) => successSong(c, t)); },
+    fail() { return withCtx((c, t) => failSongV2(c, t)); },
     _ready: ready,
     _ctx() { return ctx; },
   };
