@@ -55,7 +55,7 @@
     const art = isRandom
       ? `<span class="dice" aria-hidden="true">🎲</span>`
       : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`;
-    const sub = `<span class="coll-count">${isRandom ? "all " + ALL.length + " fish" : total + " fish"}</span>`;
+    const sub = `<span class="coll-count">${isRandom ? "all " + ALL.length + " animals" : total + " " + (c.unit || "fish")}</span>`;
     const thirdN = isRandom ? 20 : total;
     const thirdLabel = isRandom ? "20" : "All";
     const badge = isRandom ? "✨" : c.emoji;
