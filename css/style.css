@@ -44,24 +44,34 @@ h1 span:nth-child(6){color:#ffe066}h1 span:nth-child(7){color:#d4c4ff}
 /* The "Pick a pack" line stays for screen readers but no longer takes up room. */
 .tag{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* ---------- Pack tiles: a 2-column grid of 4:3 painted tiles, the name on a white label over the bottom of the art ---------- */
-.collections{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
-.collections > li{display:block;min-width:0}
-.coll{position:relative;display:block;width:100%;padding:0;border:0;background:#fff;border-radius:26px;overflow:hidden;cursor:pointer;text-align:center;
-  font:inherit;color:inherit;box-shadow:0 5px 0 rgba(16,48,107,.32),0 10px 16px rgba(10,40,100,.26);transition:transform .1s,box-shadow .1s}
-.coll:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(16,48,107,.32),0 4px 8px rgba(10,40,100,.2)}
+/* ---------- Pack rows: S2 grouped single-column list of compact white pill rows, no big habitat picture ---------- */
+#home{padding-top:calc(10px + var(--safe-t));padding-bottom:calc(8px + var(--safe-b))}
+#home .logo{width:48px;height:48px;border-radius:16px;border-width:3px}
+#home h1{font-size:2.1rem}
+#home .foot{display:none}
+.collections{margin:8px 0 0;display:flex;flex-direction:column;gap:4px}
+.coll-group{display:flex;flex-direction:column;gap:4px}
+.grp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.random-list{margin-top:0}
+.coll.row{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 14px 0 10px;border-radius:22px;cursor:pointer;
+  background:#fff;text-align:left;overflow:visible;box-shadow:0 4px 0 rgba(16,48,107,.28),0 7px 12px rgba(10,40,100,.18);
+  border-left:9px solid var(--stripe,#4cc0fb);transition:transform .1s,box-shadow .1s}
+.coll.row:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(16,48,107,.28),0 3px 6px rgba(10,40,100,.16)}
 .coll:focus-visible,.pick-close:focus-visible,.pick .len-btn:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--navy2)}
-/* The pack pictures are 4:3 paintings; a 4:3 picture area shows the whole painting with no zoom.
-   The fish cutout is positioned absolutely so it cannot stretch the picture area taller or wider. */
-.coll-art{display:block;position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background-size:cover;background-position:center}
-.coll-art img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:92%;width:auto;max-width:80%;object-fit:contain;
-  filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
+.row-ic{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:#e8f6ff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;line-height:1}
+.row-title{flex:1;min-width:0;font-size:1.18rem;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-count{flex:0 0 auto;font-size:.92rem;font-weight:600;color:var(--navy);background:#e6f4ff;padding:3px 10px;border-radius:999px}
+.row-go{flex:0 0 auto;font-size:1.4rem;font-weight:700;color:#9ab3d6;margin-left:-4px;line-height:1}
+.coll.row.random{background:linear-gradient(135deg,#fff3bf,#ffd56b);border-left-color:#e39a00}
+.coll.row.random .row-count{background:rgba(255,255,255,.7)}
+/* Section headings */
+.grp{margin:8px 0 -2px 6px;font-size:.86rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#fff;
+  text-shadow:0 2px 0 rgba(16,48,107,.45);display:flex;align-items:center;gap:6px}
+.grp::after{content:"";flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.45);margin-right:4px}
+.coll-group:first-child .grp{margin-top:0}
+.g-home{--stripe:#38d27a}.g-world{--stripe:#ff9638}.g-ocean{--stripe:#2f7df0}.g-pets{--stripe:#ff5c9e}
+/* The picker still shows the pack's painted picture. */
 .dice{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:4rem;line-height:1;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
-.coll-emoji{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;background:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;box-shadow:0 3px 0 rgba(16,48,107,.28)}
-.coll-text{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:center;pointer-events:none}
-.coll-title{display:inline-block;max-width:100%;padding:5px 12px 6px;border-radius:999px;background:rgba(255,255,255,.94);
-  font-size:1.02rem;line-height:1.05;font-weight:700;color:var(--navy);text-align:center;box-shadow:0 3px 0 rgba(16,48,107,.25)}
 
 /* ---------- "How many cards?" bottom sheet ---------- */
 .pick-back{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,30,80,.45);

@@ -42,7 +42,7 @@
     }, RESULT_SONG_DELAY);
   }
 
-  // Home: a 2-column grid of tiles. Tapping a tile opens the "How many cards?" bottom sheet.
+  // Home: S2 grouped single-column rows under section headings. Tapping a row opens the "How many cards?" bottom sheet.
   const ul = $("collections");
   const appRoot = $("app");
   const picker = $("picker");
@@ -55,26 +55,56 @@
     return isRandom ? ALL.length + " animals" : c.fish.length + " " + (c.unit || "fish");
   }
 
-  LIST.forEach((c) => {
+  // Section order and membership. Any deck not listed here is added to the last group, so new decks never disappear.
+  const GROUPS = [
+    { name: "Close to Home", cls: "g-home", ids: ["ns-salt", "ns-fresh", "rock-pool"] },
+    { name: "Around the World", cls: "g-world", ids: ["amazon", "reef", "polar", "africa", "pacific", "asia", "tropical"] },
+    { name: "Ocean Animals", cls: "g-ocean", ids: ["whales", "sharks", "sea-creatures", "deep"] },
+    { name: "Pets", cls: "g-pets", ids: ["aquarium"] },
+  ];
+  const byId = {};
+  LIST.forEach((c) => { byId[c.id] = c; });
+  const placed = new Set(GROUPS.flatMap((g) => g.ids));
+  COLLECTIONS.forEach((c) => { if (!placed.has(c.id)) GROUPS[GROUPS.length - 1].ids.push(c.id); });
+
+  function makeRow(c, cls) {
     const li = document.createElement("li");
-    const tile = document.createElement("button");
-    tile.type = "button";
-    tile.className = "coll";
-    tile.dataset.id = c.id;
-    tile.setAttribute("aria-haspopup", "dialog");
-    tile.setAttribute("aria-label", `${c.title}, ${countText(c)}. Choose how many cards.`);
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "coll row" + (c.pool === "all" ? " random" : "") + (cls ? " " + cls : "");
+    row.dataset.id = c.id;
+    row.setAttribute("aria-haspopup", "dialog");
+    row.setAttribute("aria-label", `${c.title}, ${countText(c)}. Choose how many cards.`);
     const isRandom = c.pool === "all";
-    const sample = isRandom ? "clownfish" : c.fish[0][0];
-    const art = isRandom
-      ? `<span class="dice" aria-hidden="true">🎲</span>`
-      : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`;
-    const badge = isRandom ? "✨" : c.emoji;
-    tile.innerHTML =
-      `<span class="coll-art" aria-hidden="true" style="background-image:url(img/bg/${c.bg}.webp)">${art}<span class="coll-emoji">${badge}</span></span>` +
-      `<span class="coll-text" aria-hidden="true"><span class="coll-title">${c.title}</span></span>`;
-    tile.addEventListener("click", () => openPicker(c, tile));
-    li.appendChild(tile); ul.appendChild(li);
+    const n = isRandom ? ALL.length : c.fish.length;
+    row.innerHTML =
+      `<span class="row-ic" aria-hidden="true">${isRandom ? "🎲" : c.emoji}</span>` +
+      `<span class="row-title" aria-hidden="true">${c.title}</span>` +
+      `<span class="row-count" aria-hidden="true">${n}</span>` +
+      `<span class="row-go" aria-hidden="true">›</span>`;
+    row.addEventListener("click", () => openPicker(c, row));
+    li.appendChild(row);
+    return li;
+  }
+
+  GROUPS.forEach((g, i) => {
+    const sec = document.createElement("section");
+    sec.className = "coll-group " + g.cls;
+    sec.setAttribute("aria-labelledby", `grp-${i}`);
+    const h = document.createElement("h2");
+    h.className = "grp"; h.id = `grp-${i}`; h.textContent = g.name;
+    const list = document.createElement("ul");
+    list.className = "grp-list";
+    g.ids.forEach((id) => { if (byId[id]) list.appendChild(makeRow(byId[id])); });
+    sec.appendChild(h); sec.appendChild(list); ul.appendChild(sec);
   });
+  if (byId.random) {
+    const list = document.createElement("ul");
+    list.className = "grp-list random-list";
+    list.setAttribute("aria-label", "Random");
+    list.appendChild(makeRow(byId.random));
+    ul.appendChild(list);
+  }
 
   function pickFocusables() {
     return Array.from(pickDialog.querySelectorAll("button")).filter((b) => !b.disabled && b.offsetParent !== null);
