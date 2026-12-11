@@ -1,7 +1,14 @@
 (function () {
   const $ = (id) => document.getElementById(id);
+  // An animal can appear in several decks (cross-listed by slug in data.js), so Random draws from the UNIQUE set:
+  // each animal is added once, with the background of the first deck that lists it.
   const ALL = [];
-  COLLECTIONS.forEach((c) => c.fish.forEach(([slug, name, fact]) => ALL.push({ slug, name, fact, bg: c.bg, mouth: (window.MOUTHS && MOUTHS[slug]) || [16, 50] })));
+  const allSeen = new Set();
+  COLLECTIONS.forEach((c) => c.fish.forEach(([slug, name, fact]) => {
+    if (allSeen.has(slug)) return;
+    allSeen.add(slug);
+    ALL.push({ slug, name, fact, bg: c.bg, mouth: (window.MOUTHS && MOUTHS[slug]) || [16, 50] });
+  }));
   const RANDOM = { id: "random", title: "Random", emoji: "🎲", bg: "ocean", pool: "all" };
   const LIST = COLLECTIONS.concat([RANDOM]);
 
@@ -171,7 +178,9 @@
   function deal(c) {
     const n = Math.min(c.count, c.pool === "all" ? ALL.length : c.fish.length);
     if (c.pool === "all") return shuffle(ALL).slice(0, n);
-    const pool = c.fish.map(([slug, name, fact]) => ({ slug, name, fact, bg: c.bg, mouth: (window.MOUTHS && MOUTHS[slug]) || [16, 50] }));
+    const seen = new Set();
+    const pool = c.fish.filter(([slug]) => !seen.has(slug) && seen.add(slug))
+      .map(([slug, name, fact]) => ({ slug, name, fact, bg: c.bg, mouth: (window.MOUTHS && MOUTHS[slug]) || [16, 50] }));
     return shuffle(pool).slice(0, n);
   }
 

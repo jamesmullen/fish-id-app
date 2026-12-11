@@ -181,6 +181,36 @@ window.COLLECTIONS = [
     ["snakehead", "Snakehead", "Snakeheads can breathe air, and some can wriggle across land from one pond to another."],
   ]},
 ];
+
+// Cross-listing: a deck can also include an animal that is defined (image, name, fact) in another deck,
+// by listing just its slug. Each slug is resolved to that one shared entry below, so nothing is duplicated.
+// Decks without unit: "animals" are fish-only and may only gain fish.
+window.CROSS_LIST = {
+  "polar": ["emperor-penguin", "walrus", "narwhal", "beluga-whale", "greenland-shark", "atlantic-wolffish", "harbour-seal", "orca", "atlantic-puffin"],
+  "pacific": ["rainbow-trout", "sarcastic-fringehead", "ocean-sunfish"],
+  "reef": ["green-sea-turtle", "clownfish", "blue-tang", "moorish-idol", "mandarinfish", "parrotfish", "lionfish", "porcupine-pufferfish", "picasso-triggerfish", "yellow-boxfish", "threadfin-butterflyfish", "painted-frogfish", "cleaner-wrasse", "manta-ray", "spotted-eagle-ray", "whale-shark", "tiger-shark", "hammerhead"],
+  "ns-salt": ["porbeagle", "basking-shark", "thornback-skate", "great-white-shark", "ocean-sunfish"],
+  "rock-pool": ["starfish"],
+  "amazon": ["discus", "freshwater-angelfish", "neon-tetra", "oscar", "black-ghost-knifefish"],
+  "asia": ["goldfish", "betta", "cherry-barb", "dwarf-gourami", "clown-loach", "zebra-danio"],
+  "sea-creatures": ["polar-bear", "leopard-seal", "giant-clam", "japanese-spider-crab", "hermit-crab", "blue-mussel", "green-sea-urchin", "sand-dollar", "barnacle", "sea-anemone"],
+  "tropical": ["coral-trout", "humphead-wrasse", "giant-trevally"],
+  "sharks": ["wobbegong", "leopard-shark"],
+  "deep": ["greenland-shark", "spotted-ratfish"],
+  "aquarium": ["koi"],
+};
+(function () {
+  const bySlug = {};
+  window.COLLECTIONS.forEach((c) => c.fish.forEach((f) => { if (Array.isArray(f)) bySlug[f[0]] = f; }));
+  window.COLLECTIONS.forEach((c) => {
+    (window.CROSS_LIST[c.id] || []).forEach((slug) => {
+      const entry = bySlug[slug];
+      if (!entry) throw new Error('cross-list: unknown animal ' + slug);
+      if (!c.fish.some((f) => f[0] === slug)) c.fish.push(entry);
+    });
+  });
+})();
+
 // Mouth anchors as [x%, y%] of each cutout, for bubbles. Auto-detected from the left of the head, then hand-tuned for odd shapes.
 window.MOUTHS = {
   "atlantic-cod": [5.9, 52.0],

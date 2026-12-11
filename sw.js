@@ -1,4 +1,4 @@
-const CACHE = 'fish-id-v21';
+const CACHE = 'fish-id-v22';
 const ASSETS = [
   './',
   './index.html',
