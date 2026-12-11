@@ -33,41 +33,62 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- Home ---------- */
-.home-head{text-align:center;padding:4px 0 2px;position:relative}
-.logo{width:76px;height:76px;margin:0 auto;border-radius:26px;overflow:hidden;border:5px solid #fff;
-  box-shadow:0 6px 0 rgba(16,48,107,.35),0 12px 20px rgba(10,40,100,.25);animation:bob 3.6s ease-in-out infinite;transform:rotate(-4deg)}
+.home-head{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;text-align:left;padding:0 4px;position:relative}
+.logo{grid-row:1/3;width:56px;height:56px;margin:0;border-radius:18px;overflow:hidden;border:4px solid #fff;
+  box-shadow:0 5px 0 rgba(16,48,107,.35),0 10px 16px rgba(10,40,100,.25);animation:bob 3.6s ease-in-out infinite;transform:rotate(-4deg)}
 .logo img{width:100%;height:100%;display:block}
-h1{margin:6px 0 0;font-size:3.5rem;line-height:1;font-weight:700;letter-spacing:1px;color:#fff;
-  text-shadow:0 5px 0 var(--navy2),0 9px 14px rgba(10,40,100,.35);-webkit-text-stroke:0}
+h1{margin:0;font-size:2.5rem;line-height:1;font-weight:700;letter-spacing:1px;color:#fff;
+  text-shadow:0 4px 0 var(--navy2),0 8px 12px rgba(10,40,100,.35);-webkit-text-stroke:0}
 h1 span:nth-child(1){color:#ffe066}h1 span:nth-child(2){color:#ffb3d1}h1 span:nth-child(3){color:#b6f5c9}h1 span:nth-child(4){color:#ffd08a}
 h1 span:nth-child(6){color:#ffe066}h1 span:nth-child(7){color:#d4c4ff}
-.tag{display:inline-block;margin:12px 0 0;padding:8px 18px;border-radius:999px;background:#fff;color:var(--navy);font-weight:600;font-size:1.1rem;
-  box-shadow:0 4px 0 rgba(16,48,107,.25)}
-.collections{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:22px}
-.coll{display:block;background:#fff;border-radius:34px;overflow:hidden;
-  box-shadow:0 8px 0 rgba(16,48,107,.32),0 16px 26px rgba(10,40,100,.28)}
-/* The pack pictures are 4:3 paintings. A 4:3 picture area shows the whole painting, as the v15 thumbnails did;
-   the fish cutout is positioned absolutely so it cannot stretch the picture area taller or wider. */
-.coll-art{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:auto;aspect-ratio:4/3;overflow:hidden;
-  background-size:cover;background-position:center;box-shadow:inset 0 -6px 0 rgba(255,255,255,.35)}
+/* The "Pick a pack" line stays for screen readers but no longer takes up room. */
+.tag{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Pack tiles: a 2-column grid of 4:3 painted tiles, the name on a white label over the bottom of the art ---------- */
+.collections{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.collections > li{display:block;min-width:0}
+.coll{position:relative;display:block;width:100%;padding:0;border:0;background:#fff;border-radius:26px;overflow:hidden;cursor:pointer;text-align:center;
+  font:inherit;color:inherit;box-shadow:0 5px 0 rgba(16,48,107,.32),0 10px 16px rgba(10,40,100,.26);transition:transform .1s,box-shadow .1s}
+.coll:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(16,48,107,.32),0 4px 8px rgba(10,40,100,.2)}
+.coll:focus-visible,.pick-close:focus-visible,.pick .len-btn:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--navy2)}
+/* The pack pictures are 4:3 paintings; a 4:3 picture area shows the whole painting with no zoom.
+   The fish cutout is positioned absolutely so it cannot stretch the picture area taller or wider. */
+.coll-art{display:block;position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background-size:cover;background-position:center}
 .coll-art img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:92%;width:auto;max-width:80%;object-fit:contain;
   filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
-.dice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:4.6rem;line-height:1;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
-.coll-emoji{position:absolute;left:12px;top:10px;width:58px;height:58px;border-radius:50%;background:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:2rem;line-height:1;box-shadow:0 4px 0 rgba(16,48,107,.28)}
-.coll-text{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 10px;padding:14px 14px 16px}
-.coll-title{font-size:1.5rem;line-height:1.1;font-weight:700;color:var(--navy)}
-.coll-count{font-size:1rem;font-weight:600;color:var(--navy);background:#d9f1ff;padding:6px 12px;border-radius:999px;white-space:nowrap}
-.coll-lens{grid-column:1/-1;display:flex;gap:10px;margin-top:2px}
-.len-btn{flex:1;min-height:68px;border-radius:24px;font-size:2rem;font-weight:700;color:#fff;
+.dice{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:4rem;line-height:1;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
+.coll-emoji{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;box-shadow:0 3px 0 rgba(16,48,107,.28)}
+.coll-text{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:center;pointer-events:none}
+.coll-title{display:inline-block;max-width:100%;padding:5px 12px 6px;border-radius:999px;background:rgba(255,255,255,.94);
+  font-size:1.02rem;line-height:1.05;font-weight:700;color:var(--navy);text-align:center;box-shadow:0 3px 0 rgba(16,48,107,.25)}
+
+/* ---------- "How many cards?" bottom sheet ---------- */
+.pick-back{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,30,80,.45);
+  animation:pick-fade .18s ease-out}
+.pick-back[hidden]{display:none}
+.pick{width:100%;max-width:520px;background:#fff;border-radius:34px 34px 0 0;padding:14px 16px calc(22px + var(--safe-b));
+  box-shadow:0 -8px 30px rgba(10,40,100,.35);animation:pick-up .22s ease-out;outline:none}
+@keyframes pick-fade{from{opacity:0}to{opacity:1}}
+@keyframes pick-up{from{transform:translateY(40px)}to{transform:none}}
+.pick-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pick-art{position:relative;flex:0 0 112px;height:84px;border-radius:18px;background-size:cover;background-position:center;overflow:hidden}
+.pick-art img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:90%;max-width:86%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.pick-art .dice{font-size:3rem}
+.pick-title{font-size:1.45rem;font-weight:700;color:var(--navy);line-height:1.1}
+.pick-sub{font-size:1rem;font-weight:600;color:var(--navy);opacity:.8}
+.pick-lens{display:flex;gap:12px}
+.pick .len-btn{flex:1;min-height:76px;border-radius:24px;font-size:2rem;font-weight:700;color:#fff;
   box-shadow:inset 0 5px 0 rgba(255,255,255,.4),0 6px 0 var(--d,#999);transition:transform .1s,box-shadow .1s}
-.len-btn:nth-child(1){background:var(--sun);--d:var(--sun-d);color:var(--navy)}
-.len-btn:nth-child(2){background:var(--pink);--d:var(--pink-d)}
-.len-btn:nth-child(3){background:var(--purple);--d:var(--purple-d)}
-.len-btn:active{transform:translateY(5px);box-shadow:inset 0 5px 0 rgba(255,255,255,.4),0 1px 0 var(--d)}
-.foot{margin:22px auto 0;padding:12px 20px;display:flex;align-items:center;gap:10px;border-radius:999px;background:#fff;color:var(--navy);
-  font-weight:600;font-size:1.1rem;line-height:1.2;text-align:left;box-shadow:0 5px 0 rgba(16,48,107,.28)}
-.foot-ic{font-size:1.9rem}
+.pick .len-btn:nth-child(1){background:var(--sun);--d:var(--sun-d);color:var(--navy)}
+.pick .len-btn:nth-child(2){background:var(--pink);--d:var(--pink-d)}
+.pick .len-btn:nth-child(3){background:var(--purple);--d:var(--purple-d)}
+.pick .len-btn:active{transform:translateY(5px);box-shadow:inset 0 5px 0 rgba(255,255,255,.4),0 1px 0 var(--d)}
+.pick-close{margin-left:auto;width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#e6f4ff;color:var(--navy);font-size:1.6rem;font-weight:700;align-self:flex-start}
+
+.foot{margin:14px auto 0;padding:8px 14px;display:flex;align-items:center;gap:8px;border-radius:999px;background:#fff;color:var(--navy);
+  font-weight:600;font-size:.9rem;line-height:1.2;text-align:left;box-shadow:0 5px 0 rgba(16,48,107,.28)}
+.foot-ic{font-size:1.5rem}
 
 /* ---------- Quiz ---------- */
 .quiz-head{display:flex;align-items:center;gap:10px}
@@ -215,29 +236,10 @@ h1 span:nth-child(6){color:#ffe066}h1 span:nth-child(7){color:#d4c4ff}
 .card.no-anim .face{-webkit-transition:none!important;transition:none!important}
 @media (prefers-reduced-motion: reduce){.face{-webkit-transition:none!important;transition:none!important}}
 
-/* Short phones: trim the home header so the first pack's 5 / 10 / All buttons stay on screen with the taller 4:3 pictures. */
-@media (max-height: 700px){
-  #home .home-head{padding:0}
-  #home .logo{width:56px;height:56px;border-radius:20px}
-  #home h1{font-size:2.7rem;margin:2px 0 0}
-  #home .tag{margin:6px 0 0;font-size:1rem;padding:6px 14px}
-  #home .collections{margin-top:14px;gap:18px}
-  #home .coll-text{padding:10px 14px 12px}
-  #home .len-btn{min-height:60px}
-}
-@media (max-height: 600px){
-  #home{padding-top:calc(8px + var(--safe-t))}
-  #home .logo{width:46px;height:46px;border-radius:16px}
-  #home h1{font-size:2.3rem}
-  #home .tag{margin-top:5px;font-size:.95rem;padding:5px 12px}
-  #home .collections{margin-top:10px;gap:14px}
-  #home .coll-text{padding:8px 12px 10px}
-  #home .len-btn{min-height:54px}
-}
-
 /* "New version" chip, only shown if an update arrives while a quiz is in progress. */
 .update-chip{position:fixed;left:50%;bottom:calc(18px + var(--safe-b));transform:translateX(-50%);z-index:50;
   padding:12px 22px;border-radius:999px;background:var(--sun);color:var(--navy);font-weight:700;font-size:1.15rem;white-space:nowrap;
   box-shadow:inset 0 4px 0 rgba(255,255,255,.45),0 6px 0 var(--sun-d),0 12px 22px rgba(10,40,100,.3)}
 .update-chip:active{transform:translateX(-50%) translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),0 2px 0 var(--sun-d)}
 .update-chip[hidden]{display:none}
+@media (prefers-reduced-motion: reduce){.pick-back,.pick,.coll{animation:none;transition:none}}

@@ -42,35 +42,100 @@
     }, RESULT_SONG_DELAY);
   }
 
-  // Home
+  // Home: a 2-column grid of tiles. Tapping a tile opens the "How many cards?" bottom sheet.
   const ul = $("collections");
+  const appRoot = $("app");
+  const picker = $("picker");
+  const pickDialog = picker.querySelector(".pick");
+  let pickOpener = null;
+  let pickColl = null;
+
+  function countText(c) {
+    const isRandom = c.pool === "all";
+    return (isRandom ? ALL.length : c.fish.length) + " fish";
+  }
+
   LIST.forEach((c) => {
     const li = document.createElement("li");
-    const row = document.createElement("div");
-    row.className = "coll";
-    row.dataset.id = c.id;
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "coll";
+    tile.dataset.id = c.id;
+    tile.setAttribute("aria-haspopup", "dialog");
+    tile.setAttribute("aria-label", `${c.title}, ${countText(c)}. Choose how many cards.`);
     const isRandom = c.pool === "all";
-    const total = isRandom ? ALL.length : c.fish.length;
     const sample = isRandom ? "clownfish" : c.fish[0][0];
     const art = isRandom
       ? `<span class="dice" aria-hidden="true">🎲</span>`
       : `<img src="img/fish/${sample}.webp" alt="" loading="lazy">`;
-    const sub = `<span class="coll-count">${isRandom ? "all " + ALL.length + " fish" : total + " fish"}</span>`;
-    const thirdN = isRandom ? 20 : total;
-    const thirdLabel = isRandom ? "20" : "All";
     const badge = isRandom ? "✨" : c.emoji;
-    row.innerHTML =
-      `<span class="coll-art" style="background-image:url(img/bg/${c.bg}.webp)">${art}<span class="coll-emoji" aria-hidden="true">${badge}</span></span>` +
-      `<span class="coll-text"><span class="coll-title">${c.title}</span>${sub}` +
-      `<span class="coll-lens" role="group" aria-label="Choose how many ${c.title} cards">` +
-      `<button type="button" class="len-btn" data-n="5">5</button>` +
-      `<button type="button" class="len-btn" data-n="10">10</button>` +
-      `<button type="button" class="len-btn" data-n="${thirdN}"${isRandom ? "" : ` aria-label="All (${total})"`}>${thirdLabel}</button>` +
-      `</span></span>`;
-    row.querySelectorAll(".len-btn").forEach((btn) => {
-      btn.addEventListener("click", () => { Sound.unlock(); start(c, Number(btn.dataset.n)); });
+    tile.innerHTML =
+      `<span class="coll-art" aria-hidden="true" style="background-image:url(img/bg/${c.bg}.webp)">${art}<span class="coll-emoji">${badge}</span></span>` +
+      `<span class="coll-text" aria-hidden="true"><span class="coll-title">${c.title}</span></span>`;
+    tile.addEventListener("click", () => openPicker(c, tile));
+    li.appendChild(tile); ul.appendChild(li);
+  });
+
+  function pickFocusables() {
+    return Array.from(pickDialog.querySelectorAll("button")).filter((b) => !b.disabled && b.offsetParent !== null);
+  }
+  function openPicker(c, opener) {
+    pickColl = c;
+    pickOpener = opener;
+    const isRandom = c.pool === "all";
+    const total = isRandom ? ALL.length : c.fish.length;
+    $("pick-title").textContent = c.title;
+    $("pick-sub").textContent = "How many cards?";
+    const third = $("pick-third");
+    third.dataset.n = String(isRandom ? 20 : total);
+    third.textContent = isRandom ? "20" : "All";
+    const btns = picker.querySelectorAll(".pick-lens .len-btn");
+    btns[0].setAttribute("aria-label", "5 cards");
+    btns[1].setAttribute("aria-label", "10 cards");
+    third.setAttribute("aria-label", isRandom ? "20 cards" : `All ${total} cards`);
+    const art = $("pick-art");
+    art.style.backgroundImage = `url(img/bg/${c.bg}.webp)`;
+    art.innerHTML = isRandom
+      ? `<span class="dice">🎲</span>`
+      : `<img src="img/fish/${c.fish[0][0]}.webp" alt="">`;
+    picker.hidden = false;
+    // Everything behind the sheet is out of reach for screen readers and the keyboard.
+    appRoot.setAttribute("aria-hidden", "true");
+    if ("inert" in appRoot) appRoot.inert = true;
+    pickDialog.focus();
+  }
+  function closePicker(restoreFocus) {
+    if (picker.hidden) return;
+    picker.hidden = true;
+    appRoot.removeAttribute("aria-hidden");
+    if ("inert" in appRoot) appRoot.inert = false;
+    const opener = pickOpener;
+    pickColl = null; pickOpener = null;
+    if (restoreFocus !== false && opener && opener.isConnected) opener.focus();
+    if (window.__fishIdConsiderUpdate) window.__fishIdConsiderUpdate();
+  }
+  picker.addEventListener("click", (e) => { if (e.target === picker) closePicker(); });
+  $("pick-close").addEventListener("click", () => closePicker());
+  picker.querySelectorAll(".pick-lens .len-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const c = pickColl;
+      if (!c) return;
+      Sound.unlock();
+      closePicker(false);
+      start(c, Number(btn.dataset.n));
     });
-    li.appendChild(row); ul.appendChild(li);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (picker.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closePicker(); return; }
+    if (e.key === "Tab") {
+      const f = pickFocusables();
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === pickDialog)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!pickDialog.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
   });
 
   function deal(c) {
@@ -288,6 +353,8 @@
     }
     function considerUpdate() {
       if (!updatePending || reloading) return;
+      // While the "How many cards?" sheet is open the child is choosing; wait until it closes.
+      if (!$("picker").hidden) return;
       if (onSafeScreen()) reloadForUpdate();
       else if (chip) chip.hidden = false;
     }
