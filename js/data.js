@@ -324,7 +324,7 @@ window.MOUTHS = {
   "blue-mussel": [11.4, 58.8],
   "barnacle": [45.0, 12.3],
   "sand-dollar": [50.0, 49.2],
-  "green-crab": [24.9, 16.2],
+  "green-crab": [42, 47],
   "green-sea-urchin": [39.3, 9.9],
   "red-bellied-piranha": [5.8, 61.5],
   "arapaima": [5.8, 53.6],
