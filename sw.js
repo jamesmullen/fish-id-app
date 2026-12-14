@@ -1,4 +1,4 @@
-const CACHE = 'fish-id-v23';
+const CACHE = 'fish-id-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -108,7 +108,6 @@ const ASSETS = [
   './img/fish/icefish.webp',
   './img/fish/japanese-spider-crab.webp',
   './img/fish/koi.webp',
-  './img/fish/lake-whitefish.webp',
   './img/fish/leafy-seadragon.webp',
   './img/fish/leopard-seal.webp',
   './img/fish/leopard-shark.webp',
@@ -132,15 +131,12 @@ const ASSETS = [
   './img/fish/ocean-sunfish.webp',
   './img/fish/orca.webp',
   './img/fish/oscar.webp',
-  './img/fish/pacu.webp',
   './img/fish/painted-frogfish.webp',
   './img/fish/parrotfish.webp',
   './img/fish/picasso-triggerfish.webp',
   './img/fish/pleco.webp',
   './img/fish/polar-bear.webp',
   './img/fish/polar-cod.webp',
-  './img/fish/pollock.webp',
-  './img/fish/porbeagle.webp',
   './img/fish/porcupine-pufferfish.webp',
   './img/fish/queen-angelfish.webp',
   './img/fish/rainbow-trout.webp',
@@ -174,7 +170,6 @@ const ASSETS = [
   './img/fish/walrus.webp',
   './img/fish/whale-shark.webp',
   './img/fish/white-sucker.webp',
-  './img/fish/winter-flounder.webp',
   './img/fish/wobbegong.webp',
   './img/fish/wolf-eel.webp',
   './img/fish/yellow-boxfish.webp',

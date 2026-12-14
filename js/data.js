@@ -3,7 +3,6 @@ window.COLLECTIONS = [
   { id: "ns-salt", title: "Nova Scotia Saltwater", emoji: "🌊", bg: "ns_salt", fish: [
     ["atlantic-cod", "Atlantic Cod", "A single large female cod can release several million eggs in one spawning season."],
     ["haddock", "Haddock", "Haddock have a dark thumbprint-like blotch above each pectoral fin, nicknamed the \"devil's thumbprint\"."],
-    ["pollock", "Pollock", "Pollock are fast schooling hunters, and their pale curved lateral line helps tell them apart from cod."],
     ["atlantic-mackerel", "Atlantic Mackerel", "Mackerel have no swim bladder, so they must keep swimming to avoid sinking."],
     ["atlantic-herring", "Atlantic Herring", "Herring can communicate by releasing bubbles from their rear end, making a fast ticking sound."],
     ["atlantic-halibut", "Atlantic Halibut", "Baby halibut swim upright, then one eye migrates to the other side as they grow into flatfish."],
@@ -12,7 +11,6 @@ window.COLLECTIONS = [
     ["monkfish", "Monkfish", "Monkfish dangle a fleshy lure from a modified spine on their head to tempt prey into their huge mouth."],
     ["atlantic-wolffish", "Atlantic Wolffish", "Wolffish crush crabs, urchins and whelks with powerful jaws, and grow new teeth every year."],
     ["lumpfish", "Lumpfish", "Lumpfish have a sucker disc on their belly that lets them cling tightly to rocks."],
-    ["winter-flounder", "Winter Flounder", "Winter flounder make a natural antifreeze protein that keeps their blood from freezing in icy water."],
     ["cunner", "Cunner", "Cunners go into a torpor in winter, hiding among rocks and barely moving until the water warms."],
     ["sea-raven", "Sea Raven", "Sea ravens can gulp water to puff up their bodies when they feel threatened."],
     ["atlantic-redfish", "Atlantic Redfish", "Redfish give birth to live young and can live for more than 50 years."],
@@ -30,7 +28,6 @@ window.COLLECTIONS = [
     ["white-sucker", "White Sucker", "White suckers have downward-facing, fleshy lips for vacuuming food off the bottom."],
     ["brown-bullhead", "Brown Bullhead", "Bullheads taste with whisker-like barbels and are covered in taste buds over their whole body."],
     ["gaspereau", "Gaspereau (Alewife)", "Each spring, gaspereau run up Nova Scotia rivers from the sea in huge numbers to spawn."],
-    ["lake-whitefish", "Lake Whitefish", "Lake whitefish have a small, overhanging snout and feed mostly on tiny bottom creatures."],
     ["golden-shiner", "Golden Shiner", "Golden shiners are a favourite food of bass, pickerel and loons."],
   ]},
   { id: "tropical", title: "Tropical", emoji: "🐠", bg: "tropical", fish: [
@@ -57,7 +54,6 @@ window.COLLECTIONS = [
     ["whale-shark", "Whale Shark", "The whale shark is the biggest fish in the world, yet it eats tiny plankton."],
     ["tiger-shark", "Tiger Shark", "Tiger sharks are named for the dark stripes on young sharks, which fade with age."],
     ["blue-shark", "Blue Shark", "Blue sharks travel huge distances, some crossing the entire Atlantic Ocean."],
-    ["porbeagle", "Porbeagle", "Porbeagles are warm-bodied sharks that thrive in cold North Atlantic waters, including off Nova Scotia."],
     ["basking-shark", "Basking Shark", "The basking shark is the second-largest fish and filters plankton with its huge open mouth."],
     ["greenland-shark", "Greenland Shark", "Greenland sharks may live for over 250 years, making them the longest-lived vertebrates known."],
     ["nurse-shark", "Nurse Shark", "Nurse sharks can rest motionless on the bottom by pumping water over their gills."],
@@ -136,7 +132,6 @@ window.COLLECTIONS = [
     ["arapaima", "Arapaima", "The arapaima is one of the biggest freshwater fish in the world, and it has to swim up to the surface to gulp air."],
     ["electric-eel", "Electric Eel", "Electric eels are not really eels; they are knifefish that can zap their prey with a shock of over 600 volts."],
     ["silver-arowana", "Silver Arowana", "Silver arowanas can leap out of the water to snatch beetles, spiders and even small birds from branches above."],
-    ["pacu", "Pacu", "Pacu are cousins of piranhas, but they have flat, human-like teeth for crunching nuts and seeds that fall into the river."],
     ["red-tail-catfish", "Red-tail Catfish", "Red-tail catfish can grow as long as a grown-up and find food in muddy water using their long whiskers."],
     ["amazon-river-dolphin", "Amazon River Dolphin", "Amazon river dolphins are often pink, and they swim through flooded forests, weaving between the tree trunks."],
   ]},
@@ -189,7 +184,7 @@ window.CROSS_LIST = {
   "polar": ["emperor-penguin", "walrus", "narwhal", "beluga-whale", "greenland-shark", "atlantic-wolffish", "harbour-seal", "orca", "atlantic-puffin"],
   "pacific": ["rainbow-trout", "sarcastic-fringehead", "ocean-sunfish"],
   "reef": ["green-sea-turtle", "clownfish", "blue-tang", "moorish-idol", "mandarinfish", "parrotfish", "lionfish", "porcupine-pufferfish", "picasso-triggerfish", "yellow-boxfish", "threadfin-butterflyfish", "painted-frogfish", "cleaner-wrasse", "manta-ray", "spotted-eagle-ray", "whale-shark", "tiger-shark", "hammerhead"],
-  "ns-salt": ["porbeagle", "basking-shark", "thornback-skate", "great-white-shark", "ocean-sunfish"],
+  "ns-salt": ["basking-shark", "thornback-skate", "great-white-shark", "ocean-sunfish"],
   "rock-pool": ["starfish"],
   "amazon": ["discus", "freshwater-angelfish", "neon-tetra", "oscar", "black-ghost-knifefish"],
   "asia": ["goldfish", "betta", "cherry-barb", "dwarf-gourami", "clown-loach", "zebra-danio"],
@@ -215,7 +210,6 @@ window.CROSS_LIST = {
 window.MOUTHS = {
   "atlantic-cod": [5.9, 52.0],
   "haddock": [5.9, 56.7],
-  "pollock": [5.9, 52.5],
   "atlantic-mackerel": [5.9, 55.9],
   "atlantic-herring": [5.9, 53.3],
   "atlantic-halibut": [5.9, 55.1],
@@ -224,7 +218,6 @@ window.MOUTHS = {
   "monkfish": [10.0, 58.0],  /* tuned */
   "atlantic-wolffish": [5.9, 58.8],
   "lumpfish": [5.9, 56.6],
-  "winter-flounder": [5.9, 54.2],
   "cunner": [5.9, 51.8],
   "sea-raven": [5.9, 55.8],
   "atlantic-redfish": [5.9, 54.6],
@@ -240,7 +233,6 @@ window.MOUTHS = {
   "white-sucker": [6.6, 63.0],
   "brown-bullhead": [8.5, 71.7],
   "gaspereau": [5.9, 51.5],
-  "lake-whitefish": [5.9, 53.8],
   "golden-shiner": [5.9, 50.4],
   "clownfish": [5.9, 49.4],
   "blue-tang": [5.9, 52.9],
@@ -263,7 +255,6 @@ window.MOUTHS = {
   "whale-shark": [10.0, 51.5],  /* tuned */
   "tiger-shark": [16.0, 58.0],  /* tuned */
   "blue-shark": [16.0, 58.0],  /* tuned */
-  "porbeagle": [16.0, 58.0],  /* tuned */
   "basking-shark": [14.0, 58.0],  /* tuned */
   "greenland-shark": [16.0, 60.0],  /* tuned */
   "nurse-shark": [10.5, 68.0],  /* tuned */
@@ -330,7 +321,6 @@ window.MOUTHS = {
   "arapaima": [5.8, 53.6],
   "electric-eel": [5.8, 65.8],
   "silver-arowana": [8.0, 40.0],
-  "pacu": [5.8, 56.5],
   "red-tail-catfish": [11.0, 55.0],
   "amazon-river-dolphin": [5.8, 48.3],
   "coral-trout": [5.8, 53.6],
